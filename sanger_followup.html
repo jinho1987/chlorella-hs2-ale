@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sanger follow-up plan: #4 UBP12, #13 g5108, #14 duplication junction</title>
+<style>
+:root {
+  --paper: #F6F7F3; --paper-raised: #FFFFFF; --ink: #16211D; --ink-soft: #4B5A50; --ink-faint: #7C8A80;
+  --line: #DCE2DA; --line-strong: #C7D0C3;
+  --accent: #1E6E5C; --accent-ink: #14503F; --accent-wash: #E4EFEA;
+  --status-confirmed: #1E6E5C; --status-confirmed-wash: #E4EFEA;
+  --status-pending: #B8763A; --status-pending-wash: #F5E7D8;
+  --status-open: #A8433A; --status-open-wash: #F5E0DD;
+  --mono: ui-monospace, "SF Mono", "Cascadia Code", "Consolas", "Liberation Mono", monospace;
+  --serif: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, ui-serif, serif;
+  --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #10160F; --paper-raised: #161D15; --ink: #E7ECE4; --ink-soft: #A9B7AD; --ink-faint: #748078;
+    --line: #263129; --line-strong: #34412F;
+    --accent: #4FBFA0; --accent-ink: #8AD9C0; --accent-wash: #173029;
+    --status-confirmed: #4FBFA0; --status-confirmed-wash: #173029;
+    --status-pending: #D99B5C; --status-pending-wash: #2B2216;
+    --status-open: #E08079; --status-open-wash: #2C1917;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #10160F; --paper-raised: #161D15; --ink: #E7ECE4; --ink-soft: #A9B7AD; --ink-faint: #748078;
+  --line: #263129; --line-strong: #34412F;
+  --accent: #4FBFA0; --accent-ink: #8AD9C0; --accent-wash: #173029;
+  --status-confirmed: #4FBFA0; --status-confirmed-wash: #173029;
+  --status-pending: #D99B5C; --status-pending-wash: #2B2216;
+  --status-open: #E08079; --status-open-wash: #2C1917;
+}
+:root[data-theme="light"] {
+  --paper: #F6F7F3; --paper-raised: #FFFFFF; --ink: #16211D; --ink-soft: #4B5A50; --ink-faint: #7C8A80;
+  --line: #DCE2DA; --line-strong: #C7D0C3;
+  --accent: #1E6E5C; --accent-ink: #14503F; --accent-wash: #E4EFEA;
+  --status-confirmed: #1E6E5C; --status-confirmed-wash: #E4EFEA;
+  --status-pending: #B8763A; --status-pending-wash: #F5E7D8;
+  --status-open: #A8433A; --status-open-wash: #F5E0DD;
+}
+* { box-sizing: border-box; }
+body { background: var(--paper); margin: 0; }
+a { color: var(--accent); }
+.doc { font-family: var(--serif); color: var(--ink); max-width: 900px; margin: 0 auto; padding: 4rem 2.5rem 6rem; line-height: 1.62; }
+.doc p { max-width: 68ch; }
+h1, h2, h3, h4 { font-family: var(--serif); color: var(--ink); }
+.backlink { font-family: var(--sans); font-size: 0.78rem; color: var(--ink-faint); text-decoration: none; margin-bottom: 1.6rem; display: inline-block; }
+.backlink:hover { color: var(--accent); }
+.masthead { border-bottom: 2px solid var(--ink); padding-bottom: 1.4rem; margin-bottom: 2.4rem; }
+.eyebrow { font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.11em; text-transform: uppercase; color: var(--accent-ink); font-weight: 600; margin: 0 0 0.6rem; }
+.masthead h1 { font-size: 1.9rem; margin: 0 0 0.8rem; line-height: 1.25; }
+.masthead .dek { font-size: 1.05rem; color: var(--ink-soft); margin: 0 0 1rem; max-width: 68ch; font-family: var(--sans); }
+.meta-row { display: flex; flex-wrap: wrap; gap: 1.4rem; font-family: var(--mono); font-size: 0.76rem; color: var(--ink-faint); }
+.meta-row strong { color: var(--ink-soft); font-weight: 600; }
+nav.toc { font-family: var(--sans); font-size: 0.86rem; background: var(--paper-raised); border: 1px solid var(--line); padding: 1.1rem 1.4rem; margin: 2rem 0 3rem; border-radius: 3px; }
+nav.toc .label { font-family: var(--mono); font-size: 0.68rem; letter-spacing: 0.09em; text-transform: uppercase; color: var(--ink-faint); margin-bottom: 0.6rem; }
+nav.toc ol { margin: 0; padding-left: 1.2rem; columns: 2; }
+nav.toc a { text-decoration: none; color: var(--ink-soft); }
+nav.toc a:hover { color: var(--accent); }
+section { margin-bottom: 3.2rem; }
+.section-head { display: flex; align-items: baseline; gap: 0.7rem; margin-bottom: 1.1rem; border-bottom: 1px solid var(--line-strong); padding-bottom: 0.5rem; }
+.section-num { font-family: var(--mono); font-size: 0.72rem; color: var(--ink-faint); letter-spacing: 0.06em; }
+.thesis { background: var(--paper-raised); border-left: 3px solid var(--accent); padding: 1.3rem 1.6rem; border-radius: 2px; font-size: 1.03rem; }
+.thesis .label { font-family: var(--mono); font-size: 0.7rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent-ink); font-weight: 700; margin-bottom: 0.5rem; }
+.stat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); margin: 1.4rem 0; font-family: var(--sans); }
+.stat { background: var(--paper-raised); padding: 1rem 1.1rem; }
+.stat .k { font-size: 0.68rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-faint); margin-bottom: 0.35rem; }
+.stat .v { font-variant-numeric: tabular-nums; font-size: 1.32rem; font-weight: 600; color: var(--ink); font-family: var(--serif); }
+.stat .v small { font-size: 0.62em; color: var(--ink-faint); font-weight: 400; font-family: var(--sans); }
+.stat .delta { font-size: 0.76rem; color: var(--accent-ink); margin-top: 0.2rem; }
+table { border-collapse: collapse; width: 100%; font-family: var(--sans); font-size: 0.85rem; }
+.table-wrap { overflow-x: auto; margin: 1.2rem 0; border: 1px solid var(--line); }
+th, td { padding: 0.6rem 0.8rem; text-align: left; border-bottom: 1px solid var(--line); vertical-align: top; }
+thead th { background: var(--accent-wash); color: var(--accent-ink); font-size: 0.7rem; letter-spacing: 0.05em; text-transform: uppercase; font-weight: 700; border-bottom: 1px solid var(--line-strong); }
+tbody tr:last-child td { border-bottom: none; }
+tbody tr:hover { background: var(--paper-raised); }
+td .locus { font-family: var(--mono); font-size: 0.79rem; color: var(--ink-soft); white-space: nowrap; }
+td .gene { font-family: var(--mono); font-weight: 700; color: var(--ink); }
+td code { font-family: var(--mono); font-size: 0.82em; background: var(--accent-wash); color: var(--accent-ink); padding: 0.1em 0.35em; border-radius: 2px; }
+.pill { display: inline-flex; align-items: center; gap: 0.35em; font-family: var(--sans); font-size: 0.68rem; font-weight: 700; letter-spacing: 0.03em; text-transform: uppercase; padding: 0.22em 0.6em; border-radius: 3px; white-space: nowrap; }
+.pill.confirmed { background: var(--status-confirmed-wash); color: var(--status-confirmed); }
+.pill.pending { background: var(--status-pending-wash); color: var(--status-pending); }
+.pill.open { background: var(--status-open-wash); color: var(--status-open); }
+.pill::before { content: "\25CF"; font-size: 0.7em; }
+.matrix-cell-yes { color: var(--status-confirmed); font-weight: 700; text-align: center; }
+.matrix-cell-partial { color: var(--status-pending); font-weight: 700; text-align: center; }
+.matrix-cell-no { color: var(--ink-faint); text-align: center; }
+.callout { border: 1px solid var(--status-pending); background: var(--status-pending-wash); border-radius: 3px; padding: 1.2rem 1.5rem; margin: 1.4rem 0; }
+.callout.good { border-color: var(--accent); background: var(--accent-wash); }
+.callout.bad { border-color: var(--status-open); background: var(--status-open-wash); }
+.callout .label { font-family: var(--mono); font-size: 0.7rem; letter-spacing: 0.08em; text-transform: uppercase; font-weight: 700; color: var(--status-pending); margin-bottom: 0.6rem; }
+.callout.good .label { color: var(--accent-ink); }
+.callout.bad .label { color: var(--status-open); }
+.callout ul { margin: 0; padding-left: 1.2rem; } .callout li { margin-bottom: 0.5rem; } .callout li:last-child { margin-bottom: 0; }
+.gene-card { border: 1px solid var(--line); border-radius: 3px; padding: 1.1rem 1.4rem; margin-bottom: 1rem; background: var(--paper-raised); }
+.gene-card.retracted { opacity: 0.6; }
+.gene-card h4 { margin: 0 0 0.3rem; font-size: 1.05rem; }
+.gene-card .strike { text-decoration: line-through; }
+.gene-card .desc { font-family: var(--sans); font-size: 0.86rem; color: var(--ink-soft); margin-bottom: 0.7rem; }
+.metric-row { display: flex; flex-wrap: wrap; gap: 1.2rem; font-family: var(--sans); }
+.metric-row .m { }
+.metric-row .m .mv { font-family: var(--serif); font-weight: 700; font-size: 1.05rem; }
+.metric-row .m .ml { font-size: 0.68rem; color: var(--ink-faint); text-transform: uppercase; letter-spacing: 0.03em; }
+.fold-gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 0.9rem; margin: 0.9rem 0 0.3rem; }
+.fold-gallery figure { margin: 0; }
+.fold-gallery img { width: 100%; display: block; border: 1px solid var(--line); border-radius: 3px; background: #fff; }
+.fold-gallery figcaption { font-family: var(--sans); font-size: 0.66rem; color: var(--ink-faint); text-align: center; margin-top: 0.35rem; text-transform: uppercase; letter-spacing: 0.03em; }
+.gallery-label { font-family: var(--sans); font-size: 0.68rem; color: var(--ink-faint); text-transform: uppercase; letter-spacing: 0.05em; margin: 0.8rem 0 0.2rem; font-weight: 600; }
+.pipeline-stage { display: grid; grid-template-columns: 190px 1fr; gap: 1rem; padding: 0.9rem 0; border-top: 1px solid var(--line); align-items: start; }
+.pipeline-stage:first-child { border-top: none; }
+.pipeline-stage .stage-name { font-family: var(--sans); font-size: 0.78rem; font-weight: 700; color: var(--accent-ink); text-transform: uppercase; letter-spacing: 0.03em; padding-top: 0.15rem; }
+.pipeline-stage .stage-detail { font-family: var(--sans); font-size: 0.88rem; color: var(--ink-soft); }
+.pipeline-stage .stage-detail p { max-width: none; font-size: inherit; margin-bottom: 0.4rem; }
+.pipeline-stage code { font-family: var(--mono); font-size: 0.82em; background: var(--paper-raised); border: 1px solid var(--line); color: var(--ink); padding: 0.12em 0.4em; border-radius: 2px; }
+footer { margin-top: 3.5rem; padding-top: 1.4rem; border-top: 1px solid var(--line); font-family: var(--sans); font-size: 0.74rem; color: var(--ink-faint); }
+@media (max-width: 600px) {
+  .doc { padding: 2.4rem 1.2rem 4rem; }
+  .masthead h1 { font-size: 1.55rem; }
+  nav.toc ol { columns: 1; }
+  .pipeline-stage { grid-template-columns: 1fr; gap: 0.3rem; }
+}
+
+.lang { display: flex; gap: 0.4rem; margin-top: 1rem; font-family: var(--sans); }
+.lang a { text-decoration: none; color: var(--ink-soft); border: 1px solid var(--line-strong); padding: 0.2rem 0.8rem; border-radius: 999px; font-size: 0.8rem; }
+.lang a[aria-current="true"] { background: var(--accent); border-color: var(--accent); color: var(--paper); }
+.doc ol, .doc ul { max-width: 70ch; } .doc li { margin-bottom: 0.45rem; }
+.gelwrap { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 1.2rem; align-items: center; margin: 1.4rem 0; }
+.gel { width: 100%; max-width: 200px; }
+@media (max-width: 600px) { .gelwrap { grid-template-columns: 1fr; } }
+tr.group td { background: var(--paper-raised); font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-faint); font-weight: 700; }
+td.seq { font-family: var(--mono); font-size: 0.82rem; white-space: nowrap; }
+button.copy { font-family: var(--sans); font-size: 0.72rem; margin-left: 0.6rem; border: 1px solid var(--line-strong); background: transparent; color: var(--ink-faint); border-radius: 3px; padding: 0.05rem 0.5rem; cursor: pointer; }
+button.copy:hover, button.copy:focus-visible { color: var(--accent); border-color: var(--accent); }
+.seqline { font-family: var(--mono); font-size: 0.85rem; display: block; }
+.callout p { margin: 0.2rem 0; }
+[lang="ko"] .doc { word-break: keep-all; }
+</style>
+</head>
+<body>
+<div class="doc">
+
+<a class="backlink" href="sanger_validation.html#next">&larr; Back to the Sanger validation page (first wet-lab results)</a>
+
+<div class="masthead">
+  <p class="eyebrow">Wet-lab validation &middot; HS2 vs. ALE &middot; follow-up plan 2026-11-27</p>
+  <h1 data-en="Sanger follow-up plan for #4 UBP12, #13 g5108 and #14 duplication junction" data-ko="#4 UBP12, #13 g5108, #14 duplication junction Sanger 후속 계획">Sanger follow-up plan for #4 UBP12, #13 g5108 and #14 duplication junction</h1>
+  <p class="dek" data-en="Three assays from the first round need another look. All primers were re-checked in silico against eight HS2 and ALE assemblies (ours: primary, hap1 and hap2; NICEM: HS and ALE), and the raw HiFi reads were scanned directly. Primer design was not the main problem for any of them; the plan below says what to run next and what each result means." data-ko="1차에서 결과가 불명확했던 세 분석입니다. 모든 primer를 HS2/ALE assembly 8종(자체 primary·hap1·hap2, NICEM HS·ALE)에서 in silico로 다시 확인하고, HiFi raw read를 직접 분석했습니다. 세 분석 모두 primer 설계가 주된 원인은 아니었으며, 아래에 다음 실험과 결과 해석을 정리했습니다.">Three assays from the first round need another look. All primers were re-checked in silico against eight HS2 and ALE assemblies (ours: primary, hap1 and hap2; NICEM: HS and ALE), and the raw HiFi reads were scanned directly. Primer design was not the main problem for any of them; the plan below says what to run next and what each result means.</p>
+  <div class="meta-row">
+    <span><strong>Targets:</strong> #4, #13, #14</span>
+    <span><strong>Primers:</strong> in silico only, not yet bench-tested</span>
+    <span><strong>Workbooks:</strong> <a href="assets/Sanger_redesign_UBP12_D344_dup_2026-11-27.xlsx">round 1</a> &middot; <a href="assets/Sanger_redesign_round2_UBP12_dup_2026-11-27.xlsx">round 2</a></span>
+  </div>
+  <div class="lang" role="group" aria-label="Language"><a href="#en" id="lang-en">English</a><a href="#kr" id="lang-kr">한국어</a></div>
+</div>
+
+<nav class="toc">
+  <div class="label">Contents</div>
+  <ol>
+    <li><a href="#status" data-en="Where each target stands" data-ko="대상별 현황">Where each target stands</a></li>
+    <li><a href="#t13" data-en="#13 g5108 (D344)" data-ko="#13 g5108 (D344)">#13 g5108 (D344)</a></li>
+    <li><a href="#t14" data-en="#14 16 kb duplication junction" data-ko="#14 16 kb duplication junction">#14 16 kb duplication junction</a></li>
+    <li><a href="#t4" data-en="#4 UBP12 (g1544)" data-ko="#4 UBP12 (g1544)">#4 UBP12 (g1544)</a></li>
+    <li><a href="#reads" data-en="What the raw HiFi reads show" data-ko="HiFi raw read 분석 결과">What the raw HiFi reads show</a></li>
+    <li><a href="#oligos" data-en="Oligos to order" data-ko="주문할 oligo">Oligos to order</a></li>
+  </ol>
+</nav>
+
+<section id="status">
+  <div class="section-head"><span class="section-num">01</span><h2 data-en="Where each target stands" data-ko="대상별 현황">Where each target stands</h2></div>
+  <div class="table-wrap"><table>
+    <thead><tr><th data-en="Target" data-ko="대상">Target</th><th data-en="Status" data-ko="상태">Status</th><th data-en="What to do" data-ko="할 일">What to do</th></tr></thead>
+    <tbody>
+      <tr><td><span class="gene">#13 g5108 D344</span></td><td><span class="pill confirmed" data-en="Done" data-ko="완료">Done</span></td><td data-en="Nothing new. Optional: read A350D (#3) with the existing primers." data-ko="추가 작업 없음. 선택: 기존 primer로 A350D(#3) 확인.">Nothing new. Optional: read A350D (#3) with the existing primers.</td></tr>
+      <tr><td><span class="gene">#14 16 kb dup.</span></td><td><span class="pill pending" data-en="Check template" data-ko="template 확인">Check template</span></td><td data-en="Primers are fine. Test whether the ALE DNA carries the duplication (three-primer PCR)." data-ko="primer는 문제없음. ALE DNA에 duplication이 있는지 3-primer PCR로 확인.">Primers are fine. Test whether the ALE DNA carries the duplication (three-primer PCR).</td></tr>
+      <tr><td><span class="gene">#4 UBP12</span></td><td><span class="pill open" data-en="Hard" data-ko="난이도 높음">Hard</span></td><td data-en="One more round with GC-rich PCR conditions (nested PCR if needed); then clone, nanopore, or report from long reads." data-ko="GC-rich 조건으로 한 번 더(필요 시 nested PCR); 이후 클로닝, nanopore, 또는 long-read로 보고.">One more round with GC-rich PCR conditions (nested PCR if needed); then clone, nanopore, or report from long reads.</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="t13">
+  <div class="section-head"><span class="section-num">02</span><h2>#13 g5108 (D344)</h2></div>
+  <p data-en="D344 is a check codon, GAT in both strains, so the earlier “match” result was correct and nothing new is needed." data-ko="D344는 확인용 codon(양 균주 모두 GAT)이므로 기존 “일치” 결과가 맞으며 추가 작업은 필요 없습니다.">D344 is a check codon, GAT in both strains, so the earlier “match” result was correct and nothing new is needed.</p>
+  <p data-en="To settle A350D (#3) as well, the existing g5108-D344_Sanger_F + g5108_Sanger_R give one 586 bp product covering both sites (D344 at 127 nt, A350D at 366 nt from the forward primer). Read A350D with the forward primer: a run of seven Cs follows the SNP, so the reverse read crosses it first." data-ko="A350D(#3)도 함께 확인하려면 기존 g5108-D344_Sanger_F + g5108_Sanger_R로 586 bp 산물 하나에서 두 위치를 모두 읽을 수 있습니다(forward 기준 D344 127 nt, A350D 366 nt). A350D 뒤에 C 7개가 이어지므로 forward로 읽어 주세요.">To settle A350D (#3) as well, the existing g5108-D344_Sanger_F + g5108_Sanger_R give one 586 bp product covering both sites (D344 at 127 nt, A350D at 366 nt from the forward primer). Read A350D with the forward primer: a run of seven Cs follows the SNP, so the reverse read crosses it first.</p>
+  <div class="callout good"><div class="label" data-en="Expected at A350D" data-ko="A350D 기대 결과">Expected at A350D</div>
+    <p data-en="HS2: C/A double peak (about 50:50; the NICEM HS2 assembly carries A). ALE: mostly A (94% of HiFi reads). Report the peak-height ratio, not the called base." data-ko="HS2: C/A 이중 peak(약 50:50; NICEM HS2 assembly는 A). ALE: 주로 A(HiFi read 94%). base call이 아니라 peak 높이 비율로 보고해 주세요.">HS2: C/A double peak (about 50:50; the NICEM HS2 assembly carries A). ALE: mostly A (94% of HiFi reads). Report the peak-height ratio, not the called base.</p></div>
+</section>
+
+<section id="t14">
+  <div class="section-head"><span class="section-num">03</span><h2 data-en="#14 16 kb duplication junction" data-ko="#14 16 kb duplication junction">#14 16 kb duplication junction</h2></div>
+  <p data-en="On the 16 Nov gel the old junction pair gave no ALE band while the g8767 control amplified. All junction pairs (old, 7 Oct A, and the new ones) give one ALE product and nothing in HS2 in every assembly. The duplication is present in both ALE assemblies and in essentially all genomes of the 2026 HiFi ALE culture, but it was absent from the April 2023 ALE reads, so an older ALE stock may not carry it. This is the same template question raised for g1283, g5108 and g4421 on the validation page." data-ko="11/16 gel에서 기존 junction 세트는 ALE에서 밴드가 없었고 g8767 대조군은 증폭되었습니다. 모든 junction 세트(기존, 10/7 A, 신규)는 모든 assembly에서 ALE에만 산물 1개, HS2에는 없음으로 예측됩니다. duplication은 ALE assembly 두 종과 2026 HiFi ALE 배양 genome 대부분에 있으나 2023년 4월 ALE read에는 없었으므로 이전 ALE stock에는 없을 수 있습니다. 검증 페이지에서 g1283, g5108, g4421에 대해 제기된 template 문제와 같은 질문입니다.">On the 16 Nov gel the old junction pair gave no ALE band while the g8767 control amplified. All junction pairs (old, 7 Oct A, and the new ones) give one ALE product and nothing in HS2 in every assembly. The duplication is present in both ALE assemblies and in essentially all genomes of the 2026 HiFi ALE culture, but it was absent from the April 2023 ALE reads, so an older ALE stock may not carry it. This is the same template question raised for g1283, g5108 and g4421 on the validation page.</p>
+  <ol>
+    <li data-en="Use ALE DNA from the culture sent for HiFi sequencing in June 2026 if any is left, alongside the current ALE stock and HS2. Note the passage and date of each DNA prep." data-ko="2026년 6월 HiFi 시퀀싱에 보낸 ALE 배양의 DNA가 남아 있다면 현재 ALE stock, HS2와 함께 사용해 주세요. 각 DNA의 계대 수와 날짜를 기록해 주세요.">Use ALE DNA from the culture sent for HiFi sequencing in June 2026 if any is left, alongside the current ALE stock and HS2. Note the passage and date of each DNA prep.</li>
+    <li data-en="Run the three-primer PCR in one tube: dup_v3_outF + existing 16kbduplicationjunction_PCR_F + dup_v3_R (0.3 µM each, anneal 58 °C, 40 s extension, 2% agarose)." data-ko="3-primer PCR을 한 튜브에서 진행: dup_v3_outF + 기존 16kbduplicationjunction_PCR_F + dup_v3_R (각 0.3 µM, annealing 58 °C, extension 40초, 2% agarose).">Run the three-primer PCR in one tube: dup_v3_outF + existing 16kbduplicationjunction_PCR_F + dup_v3_R (0.3 µM each, anneal 58 °C, 40 s extension, 2% agarose).</li>
+    <li data-en="If ALE shows the 335 bp band, gel-extract it and sequence across the junction." data-ko="ALE에서 335 bp 밴드가 나오면 gel 정제 후 junction을 시퀀싱해 주세요.">If ALE shows the 335 bp band, gel-extract it and sequence across the junction.</li>
+    <li data-en="Optional: the junction/boundary qPCR (round 2 workbook) measures what fraction of genomes carry the duplication, which also works on mixed cultures." data-ko="선택: junction/boundary qPCR(round 2 워크북)로 duplication을 가진 genome 비율을 측정할 수 있으며, 혼합 배양에서도 사용 가능합니다.">Optional: the junction/boundary qPCR (round 2 workbook) measures what fraction of genomes carry the duplication, which also works on mixed cultures.</li>
+  </ol>
+  <div class="gelwrap">
+    <svg class="gel" viewBox="0 0 200 190" role="img" aria-label="Expected three-primer gel: HS2 one band at 591 bp; ALE bands at 591 and 335 bp">
+      <rect x="0.5" y="0.5" width="199" height="189" rx="3" fill="var(--paper-raised)" stroke="var(--line-strong)"/>
+      <text x="70" y="22" text-anchor="middle" font-size="12" font-family="-apple-system, Segoe UI, Arial, sans-serif" fill="var(--ink-soft)">HS2</text>
+      <text x="140" y="22" text-anchor="middle" font-size="12" font-family="-apple-system, Segoe UI, Arial, sans-serif" fill="var(--ink-soft)">ALE</text>
+      <rect x="45" y="32" width="50" height="6" rx="1" fill="var(--line-strong)"/>
+      <rect x="115" y="32" width="50" height="6" rx="1" fill="var(--line-strong)"/>
+      <rect x="45" y="78" width="50" height="7" rx="1" fill="var(--accent)"/>
+      <rect x="115" y="78" width="50" height="7" rx="1" fill="var(--accent)"/>
+      <rect x="115" y="128" width="50" height="7" rx="1" fill="var(--accent)"/>
+      <text x="171" y="85" font-size="10" font-family="ui-monospace, Consolas, monospace" fill="var(--ink)">591</text>
+      <text x="171" y="135" font-size="10" font-family="ui-monospace, Consolas, monospace" fill="var(--ink)">335</text>
+      <text x="10" y="85" font-size="10" font-family="ui-monospace, Consolas, monospace" fill="var(--ink-faint)">bp</text>
+    </svg>
+    <div class="callout good" style="margin:0"><div class="label" data-en="Reading the gel" data-ko="gel 판독">Reading the gel</div>
+      <ul>
+        <li data-en="HS2: 591 bp only (the normal boundary at the same locus)." data-ko="HS2: 591 bp만 (같은 locus의 정상 경계).">HS2: 591 bp only (the normal boundary at the same locus).</li>
+        <li data-en="ALE with the duplication: 591 + 335 bp." data-ko="duplication이 있는 ALE: 591 + 335 bp.">ALE with the duplication: 591 + 335 bp.</li>
+        <li data-en="ALE with 591 bp only: the PCR worked and that DNA lacks the duplication." data-ko="ALE에서 591 bp만: PCR은 정상이며 그 DNA에 duplication이 없음.">ALE with 591 bp only: the PCR worked and that DNA lacks the duplication.</li>
+      </ul></div>
+  </div>
+</section>
+
+<section id="t4">
+  <div class="section-head"><span class="section-num">04</span><h2>#4 UBP12 (g1544)</h2></div>
+  <p data-en="The SNP (A&gt;C, ptg000005l:764,831) is the last base of a (CCCA)10 repeat, followed by C and CA runs, with a 31-nt poly-G run 230 bp upstream. The repeat causes the extra bands, and no primer pair can keep it out of the product: there are only a few unique primer sites nearby and every design so far uses them. Two of the 4 Nov sets (forward primer at 764,520–542) also enclose the poly-G run; please do not use those. Allele-specific primers and a restriction digest were screened and are not viable." data-ko="SNP(A&gt;C, ptg000005l:764,831)는 (CCCA)10 반복의 마지막 염기이며 뒤에 C, CA 반복이 이어지고 230 bp 상류에 poly-G 31 nt가 있습니다. multiband는 이 반복 때문이며 주변에 고유한 primer 자리가 몇 개뿐이라 어떤 primer로도 반복을 산물에서 뺄 수 없습니다. 11/4 세트 중 forward가 764,520–542에 있는 두 세트는 poly-G까지 포함하므로 사용하지 마십시오. allele-specific primer와 제한효소 분석도 검토했으나 사용할 수 없습니다.">The SNP (A&gt;C, ptg000005l:764,831) is the last base of a (CCCA)10 repeat, followed by C and CA runs, with a 31-nt poly-G run 230 bp upstream. The repeat causes the extra bands, and no primer pair can keep it out of the product: there are only a few unique primer sites nearby and every design so far uses them. Two of the 4 Nov sets (forward primer at 764,520–542) also enclose the poly-G run; please do not use those. Allele-specific primers and a restriction digest were screened and are not viable.</p>
+  <ol>
+    <li data-en="PCR with UBP12_v3_F + UBP12_v3_R (415 bp) under GC-rich conditions: GC-buffer polymerase, 5% DMSO and/or 1 M betaine (or 7-deaza-dGTP), touchdown 66→58 °C, about 30 cycles." data-ko="UBP12_v3_F + UBP12_v3_R(415 bp)를 GC-rich 조건으로: GC buffer polymerase, 5% DMSO 및/또는 1 M betaine(또는 7-deaza-dGTP), touchdown 66→58 °C, 약 30 cycle.">PCR with UBP12_v3_F + UBP12_v3_R (415 bp) under GC-rich conditions: GC-buffer polymerase, 5% DMSO and/or 1 M betaine (or 7-deaza-dGTP), touchdown 66→58 °C, about 30 cycles.</li>
+    <li data-en="Still several bands? Nested PCR: UBP12_out_F + UBP12_out_R (569 bp, 20 cycles), then 1 µl of a 1:100 dilution with the v3 pair." data-ko="그래도 multiband이면 nested PCR: UBP12_out_F + UBP12_out_R(569 bp, 20 cycle) 후 1:100 희석액 1 µl로 v3 세트.">Still several bands? Nested PCR: UBP12_out_F + UBP12_out_R (569 bp, 20 cycles), then 1 µl of a 1:100 dilution with the v3 pair.</li>
+    <li data-en="Gel-purify the single 415 bp band and sequence with UBP12_v3_R (SNP about 216 nt into the read). Ask for the GC-rich / difficult-template protocol." data-ko="415 bp 단일 밴드를 gel 정제 후 UBP12_v3_R로 시퀀싱(SNP는 read의 약 216 nt). GC-rich/difficult template 프로토콜을 요청해 주세요.">Gel-purify the single 415 bp band and sequence with UBP12_v3_R (SNP about 216 nt into the read). Ask for the GC-rich / difficult-template protocol.</li>
+    <li data-en="Still unreadable? Clone the product and sequence 8–10 colonies, or send it for nanopore amplicon sequencing. Otherwise UBP12 is reported as supported by long reads only." data-ko="그래도 판독이 어려우면 클로닝 후 8–10개 colony 시퀀싱 또는 nanopore amplicon 시퀀싱. 아니면 long-read 근거로만 보고합니다.">Still unreadable? Clone the product and sequence 8–10 colonies, or send it for nanopore amplicon sequencing. Otherwise UBP12 is reported as supported by long reads only.</li>
+  </ol>
+  <div class="callout good"><div class="label" data-en="Expected" data-ko="기대 결과">Expected</div>
+    <p><span class="seqline">HS2 …CCCACACCCAC <b>A</b> CACC…</span> <span class="seqline">ALE …CCCACACCCAC <b>C</b> CACC…</span></p>
+    <p data-en="Some blurring after the repeat is normal in both strains." data-ko="반복 이후 trace가 일부 흐려지는 것은 두 균주 모두 정상입니다.">Some blurring after the repeat is normal in both strains.</p></div>
+</section>
+
+<section id="reads">
+  <div class="section-head"><span class="section-num">05</span><h2 data-en="What the raw HiFi reads show" data-ko="HiFi raw read 분석 결과">What the raw HiFi reads show</h2></div>
+  <div class="table-wrap"><table>
+    <thead><tr><th data-en="Measure" data-ko="항목">Measure</th><th>HS2</th><th>ALE</th></tr></thead>
+    <tbody>
+      <tr><td data-en="Reads scanned" data-ko="분석한 read 수">Reads scanned</td><td>1,374,677</td><td>1,714,417</td></tr>
+      <tr><td data-en="UBP12 base at the SNP (most common read form)" data-ko="UBP12 SNP 위치 염기(가장 흔한 read 형태)">UBP12 base at the SNP (most common read form)</td><td>A</td><td>C</td></tr>
+      <tr><td data-en="UBP12 repeat block at reference length" data-ko="UBP12 반복 구간이 reference 길이인 read 비율">UBP12 repeat block at reference length</td><td>49% (82/168)</td><td>45% (110/243)</td></tr>
+      <tr><td data-en="Duplication junction 30-mer" data-ko="duplication junction 30-mer">Duplication junction 30-mer</td><td>0</td><td>261</td></tr>
+      <tr><td data-en="Sequence inside the duplicated unit, ALE vs HS2 (depth-adjusted)" data-ko="duplication 내부 서열, ALE/HS2 (depth 보정)">Sequence inside the duplicated unit, ALE vs HS2 (depth-adjusted)</td><td>1.00</td><td>1.91 (2.0 = all genomes)</td></tr>
+    </tbody>
+  </table></div>
+  <p data-en="The UBP12 SNP is clear-cut. The repeat-length spread is the same in both strains, so it is most likely sequencing error in the C runs rather than a strain difference. The duplication is present in about 90% or more of the genomes in the 2026 HiFi ALE culture." data-ko="UBP12 SNP는 명확합니다. 반복 길이 편차는 두 균주에서 같으므로 균주 차이가 아닌 C 반복의 시퀀싱 오류일 가능성이 큽니다. duplication은 2026 HiFi ALE 배양 genome의 약 90% 이상에 있습니다.">The UBP12 SNP is clear-cut. The repeat-length spread is the same in both strains, so it is most likely sequencing error in the C runs rather than a strain difference. The duplication is present in about 90% or more of the genomes in the 2026 HiFi ALE culture.</p>
+</section>
+
+<section id="oligos">
+  <div class="section-head"><span class="section-num">06</span><h2 data-en="Oligos to order" data-ko="주문할 oligo">Oligos to order</h2></div>
+  <p data-en="Order the minimum set first. Check stock before reordering the two marked “may be in stock”. More options (gDNA copy-number qPCR, a junction-spanning primer, the allele-specific screen) are in the workbooks, with ratings." data-ko="필수 세트부터 주문해 주세요. “보유 가능” 표시된 oligo는 재고를 먼저 확인해 주세요. 추가 옵션(gDNA copy-number qPCR, junction-spanning primer, allele-specific 검토)은 워크북에 평가와 함께 있습니다.">Order the minimum set first. Check stock before reordering the two marked “may be in stock”. More options (gDNA copy-number qPCR, a junction-spanning primer, the allele-specific screen) are in the workbooks, with ratings.</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th data-en="Name" data-ko="이름">Name</th><th data-en="Sequence (5′→3′)" data-ko="서열 (5′→3′)">Sequence (5′→3′)</th><th data-en="Use" data-ko="용도">Use</th></tr></thead>
+    <tbody>
+      <tr class="group"><td colspan="3" data-en="Minimum order" data-ko="필수 주문">Minimum order</td></tr>
+      <tr><td><span class="gene">dup_v3_outF</span></td><td class="seq">CAGGGTCAGGGTCACGTTC</td><td data-en="#14 three-primer, outside forward" data-ko="#14 3-primer, 외부 forward">#14 three-primer, outside forward</td></tr>
+      <tr><td><span class="gene">dup_v3_R</span></td><td class="seq">TGGAGTTCACTATGGATGTGG</td><td data-en="#14 junction and three-primer, shared reverse" data-ko="#14 junction·3-primer 공통 reverse">#14 junction and three-primer, shared reverse</td></tr>
+      <tr><td><span class="gene">UBP12_v3_R</span></td><td class="seq">CTTGAAGAAGAGCATGATGTCG</td><td data-en="#4 PCR reverse and sequencing primer" data-ko="#4 PCR reverse 겸 시퀀싱 primer">#4 PCR reverse and sequencing primer</td></tr>
+      <tr><td><span class="gene">UBP12_v3_F</span></td><td class="seq">TGTGTTTGCCATCCAACCTTG</td><td data-en="#4 PCR forward (same as the 7 Oct replacement F; may be in stock)" data-ko="#4 PCR forward (10/7 교체 F와 동일; 보유 가능)">#4 PCR forward (same as the 7 Oct replacement F; may be in stock)</td></tr>
+      <tr><td><span class="gene">UBP12_out_F</span></td><td class="seq">CCTCTCGCCTACCAGAACCG</td><td data-en="#4 nested outer forward (= 4 Nov set A; may be in stock)" data-ko="#4 nested 외부 forward (11/4 set A; 보유 가능)">#4 nested outer forward (= 4 Nov set A; may be in stock)</td></tr>
+      <tr><td><span class="gene">UBP12_out_R</span></td><td class="seq">GAGCTTCCACATCGTTGAGCAC</td><td data-en="#4 nested outer reverse (= 4 Nov set A)" data-ko="#4 nested 외부 reverse (11/4 set A)">#4 nested outer reverse (= 4 Nov set A)</td></tr>
+      <tr class="group"><td colspan="3" data-en="Optional" data-ko="선택">Optional</td></tr>
+      <tr><td><span class="gene">dupQ_J_F</span></td><td class="seq">GAGTCAGGTCACGTCAGG</td><td data-en="#14 qPCR, junction (127 bp, ALE only)" data-ko="#14 qPCR, junction (127 bp, ALE만)">#14 qPCR, junction (127 bp, ALE only)</td></tr>
+      <tr><td><span class="gene">dupQ_B_F</span></td><td class="seq">GAATCAGGCGCCTTCTCTG</td><td data-en="#14 qPCR, left boundary (148 bp, both strains)" data-ko="#14 qPCR, left boundary (148 bp, 양 균주)">#14 qPCR, left boundary (148 bp, both strains)</td></tr>
+      <tr><td><span class="gene">dupQ_R</span></td><td class="seq">GCAGAAAGACCCCTCTCG</td><td data-en="#14 qPCR, shared reverse" data-ko="#14 qPCR 공통 reverse">#14 qPCR, shared reverse</td></tr>
+      <tr><td><span class="gene">UBP12_v3_seqR</span></td><td class="seq">ACAACCGTGTCCTTGATTGTC</td><td data-en="#4 internal sequencing primer (backup)" data-ko="#4 내부 시퀀싱 primer (예비)">#4 internal sequencing primer (backup)</td></tr>
+      <tr class="group"><td colspan="3" data-en="Existing oligos to reuse" data-ko="재사용할 기존 oligo">Existing oligos to reuse</td></tr>
+      <tr><td><span class="gene">g5108-D344_Sanger_F</span></td><td class="seq">GTACGATCCGCCTGCACATA</td><td data-en="#13/#3 forward (586 bp with g5108_Sanger_R)" data-ko="#13/#3 forward (g5108_Sanger_R와 586 bp)">#13/#3 forward (586 bp with g5108_Sanger_R)</td></tr>
+      <tr><td><span class="gene">g5108_Sanger_R</span></td><td class="seq">CACCAAAAGACTGCTCCAACTG</td><td data-en="#13/#3 reverse" data-ko="#13/#3 reverse">#13/#3 reverse</td></tr>
+      <tr><td><span class="gene">16kbduplicationjunction_PCR_F</span></td><td class="seq">GTCCTGCTTGGTGTTGAATTCC</td><td data-en="#14 junction forward" data-ko="#14 junction forward">#14 junction forward</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<footer data-en="Primer screen: every set gives exactly the expected product(s) in all eight HS2/ALE assemblies (primer sites with up to 3 mismatches and an exact 3′-terminal 10 nt; products up to 4 kb). Read counts come from scanning the raw 2026 HiFi reads for unique 25–30-mers. Not yet tested at the bench. Updated 2026-11-27." data-ko="Primer 검증: 모든 세트가 HS2/ALE assembly 8종 모두에서 기대 산물만 생성(primer 자리 mismatch 3개 이하, 3′ 말단 10 nt 일치, 산물 4 kb 이하). read 수는 2026 HiFi raw read에서 고유 25–30-mer를 직접 검색한 값입니다. 실험 검증 전. 2026-11-27 업데이트.">Primer screen: every set gives exactly the expected product(s) in all eight HS2/ALE assemblies (primer sites with up to 3 mismatches and an exact 3′-terminal 10 nt; products up to 4 kb). Read counts come from scanning the raw 2026 HiFi reads for unique 25–30-mers. Not yet tested at the bench. Updated 2026-11-27.</footer>
+
+</div>
+<script>
+(function () {
+  function apply() {
+    var ko = location.hash === "#kr";
+    if (location.hash !== "#kr" && location.hash !== "#en" && location.hash) return;
+    document.documentElement.lang = ko ? "ko" : "en";
+    document.querySelectorAll("[data-en]").forEach(function (el) {
+      el.textContent = ko ? el.getAttribute("data-ko") : el.getAttribute("data-en");
+    });
+    document.getElementById("lang-en").setAttribute("aria-current", ko ? "false" : "true");
+    document.getElementById("lang-kr").setAttribute("aria-current", ko ? "true" : "false");
+  }
+  window.addEventListener("hashchange", apply);
+  apply();
+  document.querySelectorAll("td.seq").forEach(function (td) {
+    var seq = td.textContent.trim();
+    var b = document.createElement("button");
+    b.className = "copy"; b.type = "button"; b.textContent = "Copy";
+    b.setAttribute("aria-label", "Copy " + seq);
+    b.addEventListener("click", function () {
+      var done = function () { b.textContent = "Copied"; setTimeout(function () { b.textContent = "Copy"; }, 1400); };
+      var sel = function () { var r = document.createRange(); r.selectNodeContents(td.firstChild); var s = getSelection(); s.removeAllRanges(); s.addRange(r); };
+      try { navigator.clipboard.writeText(seq).then(done, sel); } catch (e) { sel(); }
+    });
+    td.appendChild(b);
+  });
+})();
+</script>
+</body>
+</html>
