@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HMF and HS19 validation: Sanger targets and qPCR panels</title>
+<style>
+:root {
+  --paper: #F6F7F3; --paper-raised: #FFFFFF; --ink: #16211D; --ink-soft: #4B5A50; --ink-faint: #7C8A80;
+  --line: #DCE2DA; --line-strong: #C7D0C3;
+  --accent: #1E6E5C; --accent-ink: #14503F; --accent-wash: #E4EFEA;
+  --status-confirmed: #1E6E5C; --status-confirmed-wash: #E4EFEA;
+  --status-pending: #B8763A; --status-pending-wash: #F5E7D8;
+  --status-open: #A8433A; --status-open-wash: #F5E0DD;
+  --mono: ui-monospace, "SF Mono", "Cascadia Code", "Consolas", "Liberation Mono", monospace;
+  --serif: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, ui-serif, serif;
+  --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #10160F; --paper-raised: #161D15; --ink: #E7ECE4; --ink-soft: #A9B7AD; --ink-faint: #748078;
+    --line: #263129; --line-strong: #34412F;
+    --accent: #4FBFA0; --accent-ink: #8AD9C0; --accent-wash: #173029;
+    --status-confirmed: #4FBFA0; --status-confirmed-wash: #173029;
+    --status-pending: #D99B5C; --status-pending-wash: #2B2216;
+    --status-open: #E08079; --status-open-wash: #2C1917;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #10160F; --paper-raised: #161D15; --ink: #E7ECE4; --ink-soft: #A9B7AD; --ink-faint: #748078;
+  --line: #263129; --line-strong: #34412F;
+  --accent: #4FBFA0; --accent-ink: #8AD9C0; --accent-wash: #173029;
+  --status-confirmed: #4FBFA0; --status-confirmed-wash: #173029;
+  --status-pending: #D99B5C; --status-pending-wash: #2B2216;
+  --status-open: #E08079; --status-open-wash: #2C1917;
+}
+:root[data-theme="light"] {
+  --paper: #F6F7F3; --paper-raised: #FFFFFF; --ink: #16211D; --ink-soft: #4B5A50; --ink-faint: #7C8A80;
+  --line: #DCE2DA; --line-strong: #C7D0C3;
+  --accent: #1E6E5C; --accent-ink: #14503F; --accent-wash: #E4EFEA;
+  --status-confirmed: #1E6E5C; --status-confirmed-wash: #E4EFEA;
+  --status-pending: #B8763A; --status-pending-wash: #F5E7D8;
+  --status-open: #A8433A; --status-open-wash: #F5E0DD;
+}
+* { box-sizing: border-box; }
+body { background: var(--paper); margin: 0; }
+a { color: var(--accent); }
+.doc { font-family: var(--serif); color: var(--ink); max-width: 900px; margin: 0 auto; padding: 4rem 2.5rem 6rem; line-height: 1.62; }
+.doc p { max-width: 68ch; }
+h1, h2, h3, h4 { font-family: var(--serif); color: var(--ink); }
+.backlink { font-family: var(--sans); font-size: 0.78rem; color: var(--ink-faint); text-decoration: none; margin-bottom: 1.6rem; display: inline-block; }
+.backlink:hover { color: var(--accent); }
+.masthead { border-bottom: 2px solid var(--ink); padding-bottom: 1.4rem; margin-bottom: 2.4rem; }
+.eyebrow { font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.11em; text-transform: uppercase; color: var(--accent-ink); font-weight: 600; margin: 0 0 0.6rem; }
+.masthead h1 { font-size: 1.9rem; margin: 0 0 0.8rem; line-height: 1.25; }
+.masthead .dek { font-size: 1.05rem; color: var(--ink-soft); margin: 0 0 1rem; max-width: 68ch; font-family: var(--sans); }
+.meta-row { display: flex; flex-wrap: wrap; gap: 1.4rem; font-family: var(--mono); font-size: 0.76rem; color: var(--ink-faint); }
+.meta-row strong { color: var(--ink-soft); font-weight: 600; }
+nav.toc { font-family: var(--sans); font-size: 0.86rem; background: var(--paper-raised); border: 1px solid var(--line); padding: 1.1rem 1.4rem; margin: 2rem 0 3rem; border-radius: 3px; }
+nav.toc .label { font-family: var(--mono); font-size: 0.68rem; letter-spacing: 0.09em; text-transform: uppercase; color: var(--ink-faint); margin-bottom: 0.6rem; }
+nav.toc ol { margin: 0; padding-left: 1.2rem; columns: 2; }
+nav.toc a { text-decoration: none; color: var(--ink-soft); }
+nav.toc a:hover { color: var(--accent); }
+section { margin-bottom: 3.2rem; }
+.section-head { display: flex; align-items: baseline; gap: 0.7rem; margin-bottom: 1.1rem; border-bottom: 1px solid var(--line-strong); padding-bottom: 0.5rem; }
+.section-num { font-family: var(--mono); font-size: 0.72rem; color: var(--ink-faint); letter-spacing: 0.06em; }
+.thesis { background: var(--paper-raised); border-left: 3px solid var(--accent); padding: 1.3rem 1.6rem; border-radius: 2px; font-size: 1.03rem; }
+.thesis .label { font-family: var(--mono); font-size: 0.7rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent-ink); font-weight: 700; margin-bottom: 0.5rem; }
+.stat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); margin: 1.4rem 0; font-family: var(--sans); }
+.stat { background: var(--paper-raised); padding: 1rem 1.1rem; }
+.stat .k { font-size: 0.68rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-faint); margin-bottom: 0.35rem; }
+.stat .v { font-variant-numeric: tabular-nums; font-size: 1.32rem; font-weight: 600; color: var(--ink); font-family: var(--serif); }
+.stat .v small { font-size: 0.62em; color: var(--ink-faint); font-weight: 400; font-family: var(--sans); }
+.stat .delta { font-size: 0.76rem; color: var(--accent-ink); margin-top: 0.2rem; }
+table { border-collapse: collapse; width: 100%; font-family: var(--sans); font-size: 0.85rem; }
+.table-wrap { overflow-x: auto; margin: 1.2rem 0; border: 1px solid var(--line); }
+th, td { padding: 0.6rem 0.8rem; text-align: left; border-bottom: 1px solid var(--line); vertical-align: top; }
+thead th { background: var(--accent-wash); color: var(--accent-ink); font-size: 0.7rem; letter-spacing: 0.05em; text-transform: uppercase; font-weight: 700; border-bottom: 1px solid var(--line-strong); }
+tbody tr:last-child td { border-bottom: none; }
+tbody tr:hover { background: var(--paper-raised); }
+td .locus { font-family: var(--mono); font-size: 0.79rem; color: var(--ink-soft); white-space: nowrap; }
+td .gene { font-family: var(--mono); font-weight: 700; color: var(--ink); }
+td code { font-family: var(--mono); font-size: 0.82em; background: var(--accent-wash); color: var(--accent-ink); padding: 0.1em 0.35em; border-radius: 2px; }
+.pill { display: inline-flex; align-items: center; gap: 0.35em; font-family: var(--sans); font-size: 0.68rem; font-weight: 700; letter-spacing: 0.03em; text-transform: uppercase; padding: 0.22em 0.6em; border-radius: 3px; white-space: nowrap; }
+.pill.confirmed { background: var(--status-confirmed-wash); color: var(--status-confirmed); }
+.pill.pending { background: var(--status-pending-wash); color: var(--status-pending); }
+.pill.open { background: var(--status-open-wash); color: var(--status-open); }
+.pill::before { content: "\25CF"; font-size: 0.7em; }
+.matrix-cell-yes { color: var(--status-confirmed); font-weight: 700; text-align: center; }
+.matrix-cell-partial { color: var(--status-pending); font-weight: 700; text-align: center; }
+.matrix-cell-no { color: var(--ink-faint); text-align: center; }
+.callout { border: 1px solid var(--status-pending); background: var(--status-pending-wash); border-radius: 3px; padding: 1.2rem 1.5rem; margin: 1.4rem 0; }
+.callout.good { border-color: var(--accent); background: var(--accent-wash); }
+.callout.bad { border-color: var(--status-open); background: var(--status-open-wash); }
+.callout .label { font-family: var(--mono); font-size: 0.7rem; letter-spacing: 0.08em; text-transform: uppercase; font-weight: 700; color: var(--status-pending); margin-bottom: 0.6rem; }
+.callout.good .label { color: var(--accent-ink); }
+.callout.bad .label { color: var(--status-open); }
+.callout ul { margin: 0; padding-left: 1.2rem; } .callout li { margin-bottom: 0.5rem; } .callout li:last-child { margin-bottom: 0; }
+.gene-card { border: 1px solid var(--line); border-radius: 3px; padding: 1.1rem 1.4rem; margin-bottom: 1rem; background: var(--paper-raised); }
+.gene-card.retracted { opacity: 0.6; }
+.gene-card h4 { margin: 0 0 0.3rem; font-size: 1.05rem; }
+.gene-card .strike { text-decoration: line-through; }
+.gene-card .desc { font-family: var(--sans); font-size: 0.86rem; color: var(--ink-soft); margin-bottom: 0.7rem; }
+.metric-row { display: flex; flex-wrap: wrap; gap: 1.2rem; font-family: var(--sans); }
+.metric-row .m { }
+.metric-row .m .mv { font-family: var(--serif); font-weight: 700; font-size: 1.05rem; }
+.metric-row .m .ml { font-size: 0.68rem; color: var(--ink-faint); text-transform: uppercase; letter-spacing: 0.03em; }
+.fold-gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 0.9rem; margin: 0.9rem 0 0.3rem; }
+.fold-gallery figure { margin: 0; }
+.fold-gallery img { width: 100%; display: block; border: 1px solid var(--line); border-radius: 3px; background: #fff; }
+.fold-gallery figcaption { font-family: var(--sans); font-size: 0.66rem; color: var(--ink-faint); text-align: center; margin-top: 0.35rem; text-transform: uppercase; letter-spacing: 0.03em; }
+.gallery-label { font-family: var(--sans); font-size: 0.68rem; color: var(--ink-faint); text-transform: uppercase; letter-spacing: 0.05em; margin: 0.8rem 0 0.2rem; font-weight: 600; }
+.pipeline-stage { display: grid; grid-template-columns: 190px 1fr; gap: 1rem; padding: 0.9rem 0; border-top: 1px solid var(--line); align-items: start; }
+.pipeline-stage:first-child { border-top: none; }
+.pipeline-stage .stage-name { font-family: var(--sans); font-size: 0.78rem; font-weight: 700; color: var(--accent-ink); text-transform: uppercase; letter-spacing: 0.03em; padding-top: 0.15rem; }
+.pipeline-stage .stage-detail { font-family: var(--sans); font-size: 0.88rem; color: var(--ink-soft); }
+.pipeline-stage .stage-detail p { max-width: none; font-size: inherit; margin-bottom: 0.4rem; }
+.pipeline-stage code { font-family: var(--mono); font-size: 0.82em; background: var(--paper-raised); border: 1px solid var(--line); color: var(--ink); padding: 0.12em 0.4em; border-radius: 2px; }
+footer { margin-top: 3.5rem; padding-top: 1.4rem; border-top: 1px solid var(--line); font-family: var(--sans); font-size: 0.74rem; color: var(--ink-faint); }
+@media (max-width: 600px) {
+  .doc { padding: 2.4rem 1.2rem 4rem; }
+  .masthead h1 { font-size: 1.55rem; }
+  nav.toc ol { columns: 1; }
+  .pipeline-stage { grid-template-columns: 1fr; gap: 0.3rem; }
+}
+
+.lang { display: flex; gap: 0.4rem; margin-top: 1rem; font-family: var(--sans); }
+.lang a { text-decoration: none; color: var(--ink-soft); border: 1px solid var(--line-strong); padding: 0.2rem 0.8rem; border-radius: 999px; font-size: 0.8rem; }
+.lang a[aria-current="true"] { background: var(--accent); border-color: var(--accent); color: var(--paper); }
+.doc ol, .doc ul { max-width: 70ch; } .doc li { margin-bottom: 0.45rem; }
+.gelwrap { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 1.2rem; align-items: center; margin: 1.4rem 0; }
+.gel { width: 100%; max-width: 200px; }
+@media (max-width: 600px) { .gelwrap { grid-template-columns: 1fr; } }
+tr.group td { background: var(--paper-raised); font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-faint); font-weight: 700; }
+td.seq { font-family: var(--mono); font-size: 0.82rem; white-space: nowrap; }
+button.copy { font-family: var(--sans); font-size: 0.72rem; margin-left: 0.6rem; border: 1px solid var(--line-strong); background: transparent; color: var(--ink-faint); border-radius: 3px; padding: 0.05rem 0.5rem; cursor: pointer; }
+button.copy:hover, button.copy:focus-visible { color: var(--accent); border-color: var(--accent); }
+.seqline { font-family: var(--mono); font-size: 0.85rem; display: block; }
+.callout p { margin: 0.2rem 0; }
+[lang="ko"] .doc { word-break: keep-all; }
+
+.target { border: 1px solid var(--line); background: var(--paper-raised); border-radius: 3px; padding: 1.1rem 1.3rem; margin: 1rem 0; font-family: var(--sans); }
+.target h3 { margin: 0 0 0.4rem; font-family: var(--serif); font-size: 1.08rem; }
+.target .meta { font-family: var(--mono); font-size: 0.78rem; color: var(--ink-soft); margin-bottom: 0.6rem; }
+.target dl { display: grid; grid-template-columns: 130px minmax(0, 1fr); gap: 0.35rem 0.9rem; margin: 0.6rem 0 0; font-size: 0.86rem; }
+.target dt { color: var(--ink-faint); font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.04em; padding-top: 0.15rem; }
+.target dd { margin: 0; min-width: 0; }
+.prim { font-family: var(--mono); font-size: 0.8rem; display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem; margin-bottom: 0.2rem; }
+.prim .n { color: var(--ink-soft); min-width: 9.5rem; }
+.junc { font-family: var(--mono); font-size: 0.76rem; word-break: break-all; }
+@media (max-width: 600px) { .target dl { grid-template-columns: 1fr; } .prim .n { min-width: 0; } }
+</style>
+</head>
+<body>
+<div class="doc">
+<a class="backlink" href="index.html">&larr; Back to project summary</a>
+<div class="masthead">
+  <p class="eyebrow">Wet-lab validation &middot; HMF and HS19 vs. HS2 &middot; 2026-12-03</p>
+  <h1 data-en="HMF and HS19: Sanger targets and qPCR panels" data-ko="HMF와 HS19: Sanger 검증 대상과 qPCR panel">HMF and HS19: Sanger targets and qPCR panels</h1>
+  <p class="dek" data-en="For each pair (HS2 vs HMF, HS2 vs HS19), the mutations below are the clearest to confirm by Sanger sequencing or junction PCR, and the qPCR panels cover the mixotrophic cultivation now under way (glucose, glycerol, crude glycerol) plus the NaOCl response of HS19. The reference throughout is the 2026 HS2 PacBio HiFi genome." data-ko="HS2 vs HMF, HS2 vs HS19 각각에 대해 Sanger 시퀀싱 또는 junction PCR로 확인하기 가장 명확한 변이를 정리했고, 현재 진행 중인 혼합영양 배양(glucose, glycerol, crude glycerol)과 HS19의 NaOCl 반응을 위한 qPCR panel을 함께 제시합니다. 모든 분석의 reference는 2026 HS2 PacBio HiFi genome입니다.">For each pair (HS2 vs HMF, HS2 vs HS19), the mutations below are the clearest to confirm by Sanger sequencing or junction PCR, and the qPCR panels cover the mixotrophic cultivation now under way (glucose, glycerol, crude glycerol) plus the NaOCl response of HS19. The reference throughout is the 2026 HS2 PacBio HiFi genome.</p>
+  <div class="meta-row">
+    <span><strong>Reference:</strong> 2026 HS2 HiFi</span>
+    <span><strong>Primers:</strong> in silico only, not yet bench-tested</span>
+    <span><strong>Workbook:</strong> <a href="assets/HMF_HS19_validation_2026-12-03.xlsx">HMF_HS19_validation_2026-12-03.xlsx</a></span>
+  </div>
+  <div class="lang" role="group" aria-label="Language"><a href="#en" id="lang-en">English</a><a href="#kr" id="lang-kr">한국어</a></div>
+</div>
+
+<nav class="toc"><div class="label">Contents</div><ol>
+  <li><a href="#summary" data-en="What to run first" data-ko="우선 진행할 실험">What to run first</a></li>
+  <li><a href="#hmf" data-en="HMF vs HS2: Sanger and PCR targets" data-ko="HMF vs HS2: Sanger/PCR 대상">HMF vs HS2: Sanger and PCR targets</a></li>
+  <li><a href="#hs19" data-en="HS19 vs HS2: Sanger and PCR targets" data-ko="HS19 vs HS2: Sanger/PCR 대상">HS19 vs HS2: Sanger and PCR targets</a></li>
+  <li><a href="#evidence" data-en="Read evidence" data-ko="Read 근거">Read evidence</a></li>
+  <li><a href="#qpcr" data-en="qPCR panels" data-ko="qPCR panel">qPCR panels</a></li>
+  <li><a href="#methods" data-en="How targets were chosen; 2015 vs 2026" data-ko="대상 선정 방법; 2015 vs 2026">How targets were chosen; 2015 vs 2026</a></li>
+</ol></nav>
+
+<section id="summary">
+  <div class="section-head"><span class="section-num">01</span><h2 data-en="What to run first" data-ko="우선 진행할 실험">What to run first</h2></div>
+  <div class="table-wrap"><table>
+    <thead><tr><th data-en="Strain" data-ko="균주">Strain</th><th data-en="Target" data-ko="대상">Target</th><th data-en="Assay" data-ko="방법">Assay</th><th data-en="Priority" data-ko="우선순위">Priority</th></tr></thead>
+    <tbody>
+      <tr><td>HMF</td><td><a href="#hmf-1">HMF-1</a> CWC27 Ser&gt;Tyr</td><td>Sanger (405 bp)</td><td><span class="pill confirmed">1</span></td></tr>
+      <tr><td>HMF</td><td><a href="#hmf-4">HMF-4</a> ABC transporter inversion</td><td data-en="Three-primer PCR (606 / 443 bp) + Sanger of 443 bp" data-ko="3-primer PCR (606 / 443 bp) + 443 bp Sanger">Three-primer PCR (606 / 443 bp) + Sanger of 443 bp</td><td><span class="pill confirmed">1</span></td></tr>
+      <tr><td>HMF</td><td><a href="#hmf-2">HMF-2</a>, <a href="#hmf-3">HMF-3</a></td><td>Sanger (756, 479 bp)</td><td><span class="pill pending">2</span></td></tr>
+      <tr><td>HS19</td><td><a href="#hs19-3">HS19-3</a> 27.5 kb deletion (SATP, LPCAT)</td><td data-en="Three-primer PCR (594 / 348 bp) + Sanger of 348 bp" data-ko="3-primer PCR (594 / 348 bp) + 348 bp Sanger">Three-primer PCR (594 / 348 bp) + Sanger of 348 bp</td><td><span class="pill confirmed">1</span></td></tr>
+      <tr><td>HS19</td><td><a href="#hs19-1">HS19-1</a> g8574 R562Q, <a href="#hs19-2">HS19-2</a> g3355 P1044L</td><td data-en="Sanger with the 19 Oct primers" data-ko="10/19 primer로 Sanger">Sanger with the 19 Oct primers</td><td><span class="pill confirmed">1</span></td></tr>
+      <tr><td>HS19</td><td><a href="#hs19-4">HS19-4</a> 37 kb deletion</td><td data-en="Three-primer PCR (652 / 413 bp)" data-ko="3-primer PCR (652 / 413 bp)">Three-primer PCR (652 / 413 bp)</td><td><span class="pill pending">2</span></td></tr>
+    </tbody></table></div>
+  <div class="callout">
+    <div class="label" data-en="Run HS2 beside every mutant" data-ko="모든 변이주 옆에 HS2를 함께">Run HS2 beside every mutant</div>
+    <p data-en="Every mutation here is heterozygous (about half of the reads), so Sanger traces show a double peak at roughly half height, and junction PCRs show the mutant band next to the normal band. Use DNA from the same cultures that were resequenced where possible; the ALE work showed that a different stock can silently lack a mutation." data-ko="모든 변이가 heterozygous(read의 약 절반)이므로 Sanger에서는 약 절반 높이의 이중 peak, junction PCR에서는 정상 밴드와 변이 밴드가 함께 나타납니다. 가능하면 재시퀀싱한 배양과 같은 배양의 DNA를 사용해 주세요. ALE에서는 다른 stock에 변이가 없을 수 있음을 확인했습니다.">Every mutation here is heterozygous (about half of the reads), so Sanger traces show a double peak at roughly half height, and junction PCRs show the mutant band next to the normal band. Use DNA from the same cultures that were resequenced where possible; the ALE work showed that a different stock can silently lack a mutation.</p>
+  </div>
+</section>
+
+<section id="hmf">
+  <div class="section-head"><span class="section-num">02</span><h2 data-en="HMF vs HS2: Sanger and PCR targets" data-ko="HMF vs HS2: Sanger/PCR 대상">HMF vs HS2: Sanger and PCR targets</h2></div>
+  <p data-en="HMF was adapted to 5-HMF alone. Four HMF-specific events are confirmed in the raw reads of both HMF replicates and are absent from HS2 (2024 Illumina and 2026 HiFi), ALE and HS19." data-ko="HMF는 5-HMF 단독 조건에서 적응시킨 균주입니다. 아래 4개 변이는 HMF 두 반복의 raw read에서 모두 확인되었고 HS2(2024 Illumina, 2026 HiFi), ALE, HS19에는 없습니다.">HMF was adapted to 5-HMF alone. Four HMF-specific events are confirmed in the raw reads of both HMF replicates and are absent from HS2 (2024 Illumina and 2026 HiFi), ALE and HS19.</p>
+  <div class="target" id="hmf-1">
+  <h3>HMF-1 &middot; CWC27 (spliceosome-associated cyclophilin)</h3>
+  <div class="meta">ptg000012l:1,808,393 &middot; C&gt;A, Ser&gt;Tyr (missense)</div>
+  <p data-en="Strongest HMF call: found independently by BioTo (2023/2024) and by our 2026-reference pipeline; ~50% in both HMF replicates, 0 in HS2/ALE/HS19." data-ko="가장 확실한 HMF 변이: BioTo(2023/2024)와 2026 reference 분석에서 독립적으로 검출; HMF 두 반복 모두 약 50%, HS2/ALE/HS19에는 없음.">Strongest HMF call: found independently by BioTo (2023/2024) and by our 2026-reference pipeline; ~50% in both HMF replicates, 0 in HS2/ALE/HS19.</p>
+  <dl>
+    <dt data-en="Primers" data-ko="Primer">Primers</dt><dd><div class="prim"><span class="n">HMF-1_F</span><span class="seq">GGGTTCCTCCACTTGAATAAATG</span></div><div class="prim"><span class="n">HMF-1_R</span><span class="seq">GAACGTGGACAGAATTTGAGTC</span></div></dd>
+    <dt data-en="Product" data-ko="산물">Product</dt><dd>405 bp (both strains)</dd>
+    <dt data-en="Reading" data-ko="판독">Reading</dt><dd>SNV 247 nt from F, 157 nt from R</dd>
+    <dt data-en="Expected" data-ko="기대 결과">Expected</dt><dd data-en="HS2: single peak (reference). Mutant: double peak at about half height (heterozygous)." data-ko="HS2: 단일 peak(reference). 변이주: 약 절반 높이의 이중 peak(heterozygous).">HS2: single peak (reference). Mutant: double peak at about half height (heterozygous).</dd>
+    
+  </dl>
+</div><div class="target" id="hmf-2">
+  <h3>HMF-2 &middot; Unannotated 18-exon gene (intron)</h3>
+  <div class="meta">ptg000082l:366,796 &middot; G&gt;C, intronic</div>
+  <p data-en="BioTo HMF-specific call, confirmed in raw reads (~50% in both HMF replicates, 0 elsewhere); missed by the September pipeline." data-ko="BioTo HMF 특이 변이, raw read에서 확인(HMF 두 반복 약 50%, 다른 균주 0); 9월 분석에서는 누락됨.">BioTo HMF-specific call, confirmed in raw reads (~50% in both HMF replicates, 0 elsewhere); missed by the September pipeline.</p>
+  <dl>
+    <dt data-en="Primers" data-ko="Primer">Primers</dt><dd><div class="prim"><span class="n">HMF-2_F</span><span class="seq">GTATCAACCAGCTTCAAAGTCC</span></div><div class="prim"><span class="n">HMF-2_R</span><span class="seq">CTCAGAGGCACAATTGATGAAG</span></div></dd>
+    <dt data-en="Product" data-ko="산물">Product</dt><dd>756 bp (both strains)</dd>
+    <dt data-en="Reading" data-ko="판독">Reading</dt><dd>SNV 333 nt from F, 422 nt from R</dd>
+    <dt data-en="Expected" data-ko="기대 결과">Expected</dt><dd data-en="HS2: single peak (reference). Mutant: double peak at about half height (heterozygous)." data-ko="HS2: 단일 peak(reference). 변이주: 약 절반 높이의 이중 peak(heterozygous).">HS2: single peak (reference). Mutant: double peak at about half height (heterozygous).</dd>
+    
+  </dl>
+</div><div class="target" id="hmf-3">
+  <h3>HMF-3 &middot; No annotated gene</h3>
+  <div class="meta">ptg000009l:552,143 &middot; C&gt;A</div>
+  <p data-en="BioTo HMF-specific call, confirmed in raw reads; single-copy in the purged genome." data-ko="BioTo HMF 특이 변이, raw read에서 확인; purged genome에서 single-copy.">BioTo HMF-specific call, confirmed in raw reads; single-copy in the purged genome.</p>
+  <dl>
+    <dt data-en="Primers" data-ko="Primer">Primers</dt><dd><div class="prim"><span class="n">HMF-3_F</span><span class="seq">ACACCCCGATATACTCACAATC</span></div><div class="prim"><span class="n">HMF-3_R</span><span class="seq">ACTCCTTTGATCCATCACTCAC</span></div></dd>
+    <dt data-en="Product" data-ko="산물">Product</dt><dd>479 bp (both strains)</dd>
+    <dt data-en="Reading" data-ko="판독">Reading</dt><dd>SNV 286 nt from F, 192 nt from R</dd>
+    <dt data-en="Expected" data-ko="기대 결과">Expected</dt><dd data-en="HS2: single peak (reference). Mutant: double peak at about half height (heterozygous)." data-ko="HS2: 단일 peak(reference). 변이주: 약 절반 높이의 이중 peak(heterozygous).">HS2: single peak (reference). Mutant: double peak at about half height (heterozygous).</dd>
+    
+  </dl>
+</div><div class="target" id="hmf-4">
+  <h3>HMF-4 &middot; ABC transporter A family (5&#x27; exons)</h3>
+  <div class="meta">ptg000012l:2,992,099-2,993,834 &middot; 1.74 kb inversion + 17-nt insertion at the left junction</div>
+  <p data-en="Reported by BioTo in 2023 and 2024 (40-41 read pairs in HMF, 0 in HS2/ALE); left junction confirmed in all four HMF read sets with the same 17-nt insertion. Not yet tested in our earlier analyses." data-ko="BioTo 2023, 2024 보고(HMF 40-41 read pair, HS2/ALE 0); 왼쪽 junction이 HMF read 4세트 모두에서 같은 17-nt 삽입과 함께 확인됨. 이전 분석에서는 검토되지 않았음.">Reported by BioTo in 2023 and 2024 (40-41 read pairs in HMF, 0 in HS2/ALE); left junction confirmed in all four HMF read sets with the same 17-nt insertion. Not yet tested in our earlier analyses.</p>
+  <dl>
+    <dt data-en="Primers" data-ko="Primer">Primers</dt><dd><div class="prim"><span class="n">HMF-4_F</span><span class="seq">GGACGACTGTGATCCTTATGG</span></div><div class="prim"><span class="n">HMF-4_Rmut</span><span class="seq">GTGCCTTCATCACTGCAAC</span></div><div class="prim"><span class="n">HMF-4_Rref</span><span class="seq">GAGGTTCGGAGATGTTTGCAG</span></div></dd>
+    <dt data-en="Product" data-ko="산물">Product</dt><dd>HS2: 606 bp; HMF: 606 + 443 bp</dd>
+    <dt data-en="Reading" data-ko="판독">Reading</dt><dd>Junction 274 nt from F in the 443 bp product; sequence it with HMF-4_Rmut</dd>
+    <dt data-en="Expected" data-ko="기대 결과">Expected</dt><dd data-en="One tube, three primers. HS2: 606 bp only. HMF (heterozygous): 606 + 443 bp. A HMF lane with only 606 bp means that DNA lacks the event (the PCR itself worked)." data-ko="한 튜브, 3-primer. HS2: 606 bp만. HMF(heterozygous): 606 + 443 bp. HMF에서 606 bp만 나오면 PCR은 정상이며 그 DNA에 변이가 없는 것.">One tube, three primers. HS2: 606 bp only. HMF (heterozygous): 606 + 443 bp. A HMF lane with only 606 bp means that DNA lacks the event (the PCR itself worked).</dd>
+    <dt>Junction</dt><dd class="junc">TAAAGACGCCCAGTGTCGTAACTGGCCGCC|CAGTGTCGTAACTGGCC|TCACGAACCTGCCTGCAGGCATATAACGAC</dd>
+  </dl>
+</div>
+</section>
+
+<section id="hs19">
+  <div class="section-head"><span class="section-num">03</span><h2 data-en="HS19 vs HS2: Sanger and PCR targets" data-ko="HS19 vs HS2: Sanger/PCR 대상">HS19 vs HS2: Sanger and PCR targets</h2></div>
+  <p data-en="HS19 was evolved under NaOCl. The two missense calls from the September report hold up in the raw reads, and two large deletions that the report set aside are real heterozygous deletions: reads that join the two sides exist only in HS19, and the depth across each is about half the genome mean." data-ko="HS19는 NaOCl 조건에서 진화시킨 균주입니다. 9월 보고서의 missense 2개는 raw read에서 확인되었고, 보고서에서 제외했던 큰 결실 2개는 실제 heterozygous 결실입니다. 양쪽 끝을 잇는 read가 HS19에서만 나타나고 해당 구간 depth가 genome 평균의 약 절반입니다.">HS19 was evolved under NaOCl. The two missense calls from the September report hold up in the raw reads, and two large deletions that the report set aside are real heterozygous deletions: reads that join the two sides exist only in HS19, and the depth across each is about half the genome mean.</p>
+  <div class="callout bad"><div class="label" data-en="Correction to the 11 Sep HS19 report" data-ko="9/11 HS19 보고서 정정">Correction to the 11 Sep HS19 report</div>
+    <p data-en="The report rejected the 27.5 kb and 37 kb deletion calls because depth across them was not near 0x. In a heterozygous diploid-like genome, a deletion of one copy halves the depth, which is what HS19 shows (54.6x and 64.2x against 108x genome-wide). Junction reads now confirm both." data-ko="보고서는 depth가 0x에 가깝지 않다는 이유로 27.5 kb, 37 kb 결실을 제외했습니다. heterozygous genome에서 한쪽 copy만 결실되면 depth가 절반이 되며, HS19가 정확히 그렇습니다(genome 평균 108x 대비 54.6x, 64.2x). 이제 junction read로 두 결실 모두 확인되었습니다.">The report rejected the 27.5 kb and 37 kb deletion calls because depth across them was not near 0x. In a heterozygous diploid-like genome, a deletion of one copy halves the depth, which is what HS19 shows (54.6x and 64.2x against 108x genome-wide). Junction reads now confirm both.</p>
+  </div>
+  <div class="target" id="hs19-1">
+  <h3>HS19-1 &middot; g8574 receptor-like Ser/Thr kinase</h3>
+  <div class="meta">ptg000057l:104,414 &middot; C&gt;T, Arg562Gln (missense)</div>
+  <p data-en="Reuses the 19 Oct primers (re-checked: one product in all 8 assemblies). Confirmed in raw reads: ~45% in HS19, 0 in HS2/ALE/HMF." data-ko="10/19 primer 재사용(8개 assembly에서 산물 1개 재확인). raw read 확인: HS19 약 45%, HS2/ALE/HMF 0.">Reuses the 19 Oct primers (re-checked: one product in all 8 assemblies). Confirmed in raw reads: ~45% in HS19, 0 in HS2/ALE/HMF.</p>
+  <dl>
+    <dt data-en="Primers" data-ko="Primer">Primers</dt><dd><div class="prim"><span class="n">HS19-1_F (19 Oct)</span><span class="seq">CCACACGGTTGTCTTCAAAGC</span></div><div class="prim"><span class="n">HS19-1_R (19 Oct)</span><span class="seq">ATCAGCATTGCATTGGCTTCC</span></div></dd>
+    <dt data-en="Product" data-ko="산물">Product</dt><dd>477 bp (both strains)</dd>
+    <dt data-en="Reading" data-ko="판독">Reading</dt><dd>SNV 217 nt from F, 219 nt from R</dd>
+    <dt data-en="Expected" data-ko="기대 결과">Expected</dt><dd data-en="HS2: single peak. HS19: double peak at about half height (heterozygous)." data-ko="HS2: 단일 peak. HS19: 약 절반 높이의 이중 peak(heterozygous).">HS2: single peak. HS19: double peak at about half height (heterozygous).</dd>
+    
+  </dl>
+</div><div class="target" id="hs19-2">
+  <h3>HS19-2 &middot; g3355 La-related protein 1A</h3>
+  <div class="meta">ptg000012l:508,589 &middot; C&gt;T, Pro1044Leu (missense)</div>
+  <p data-en="Reuses the 19 Oct primers (re-checked: one product in all 8 assemblies). Confirmed in raw reads: ~45% in HS19, 0 in HS2/ALE/HMF." data-ko="10/19 primer 재사용(8개 assembly에서 산물 1개 재확인). raw read 확인: HS19 약 45%, HS2/ALE/HMF 0.">Reuses the 19 Oct primers (re-checked: one product in all 8 assemblies). Confirmed in raw reads: ~45% in HS19, 0 in HS2/ALE/HMF.</p>
+  <dl>
+    <dt data-en="Primers" data-ko="Primer">Primers</dt><dd><div class="prim"><span class="n">HS19-2_F (19 Oct)</span><span class="seq">AGAAGGAGGAGAAGGAGGGTG</span></div><div class="prim"><span class="n">HS19-2_R (19 Oct)</span><span class="seq">TAGTAGTCGATCTGGTTGCGC</span></div></dd>
+    <dt data-en="Product" data-ko="산물">Product</dt><dd>616 bp (both strains)</dd>
+    <dt data-en="Reading" data-ko="판독">Reading</dt><dd>SNV 454 nt from F, 121 nt from R</dd>
+    <dt data-en="Expected" data-ko="기대 결과">Expected</dt><dd data-en="HS2: single peak. HS19: double peak at about half height (heterozygous)." data-ko="HS2: 단일 peak. HS19: 약 절반 높이의 이중 peak(heterozygous).">HS2: single peak. HS19: double peak at about half height (heterozygous).</dd>
+    
+  </dl>
+</div><div class="target" id="hs19-3">
+  <h3>HS19-3 &middot; LPCAT, SATP (serine acetyltransferase), Y215; ends of DHX35/DEAH9</h3>
+  <div class="meta">ptg000003l:221,657-249,185 &middot; 27,529 bp heterozygous deletion</div>
+  <p data-en="Junction reads in HS19 only; HS19 depth across it is half the genome mean (54.6x vs 108x), as expected for one deleted copy. SATP makes the cysteine precursor for glutathione, directly relevant to NaOCl. The September report dismissed this call because depth was not ~0x; a heterozygous deletion explains it." data-ko="HS19에서만 junction read 검출; 이 구간의 depth가 genome 평균의 절반(54.6x vs 108x)으로 한쪽 copy 결실과 일치. SATP는 glutathione 전구체(cysteine) 합성 효소로 NaOCl과 직접 관련. 9월 보고서는 depth가 0x가 아니라는 이유로 제외했으나 heterozygous 결실로 설명됨.">Junction reads in HS19 only; HS19 depth across it is half the genome mean (54.6x vs 108x), as expected for one deleted copy. SATP makes the cysteine precursor for glutathione, directly relevant to NaOCl. The September report dismissed this call because depth was not ~0x; a heterozygous deletion explains it.</p>
+  <dl>
+    <dt data-en="Primers" data-ko="Primer">Primers</dt><dd><div class="prim"><span class="n">HS19-3_F</span><span class="seq">GGCAAACCACCAAAAGTTTTAC</span></div><div class="prim"><span class="n">HS19-3_Rmut</span><span class="seq">TACTGCTGGTCAAAGAAGAGG</span></div><div class="prim"><span class="n">HS19-3_Rref</span><span class="seq">CAGCCAGACTTCCAGCCAG</span></div></dd>
+    <dt data-en="Product" data-ko="산물">Product</dt><dd>HS2: 594 bp; HS19: 594 + 348 bp</dd>
+    <dt data-en="Reading" data-ko="판독">Reading</dt><dd>Junction 279 nt from F in the 348 bp product; sequence it with HS19-3_Rmut</dd>
+    <dt data-en="Expected" data-ko="기대 결과">Expected</dt><dd data-en="One tube, three primers. HS2: 594 bp only. HS19 (heterozygous): 594 + 348 bp. A HS19 lane with only 594 bp means that DNA lacks the event (the PCR itself worked)." data-ko="한 튜브, 3-primer. HS2: 594 bp만. HS19(heterozygous): 594 + 348 bp. HS19에서 594 bp만 나오면 PCR은 정상이며 그 DNA에 변이가 없는 것.">One tube, three primers. HS2: 594 bp only. HS19 (heterozygous): 594 + 348 bp. A HS19 lane with only 594 bp means that DNA lacks the event (the PCR itself worked).</dd>
+    <dt>Junction</dt><dd class="junc">ACCCGGCTTGCCGGCCCCTTGCTCCAATCC|ACCTCACCCGCCCGGCCCCAGGCACGCGCT</dd>
+  </dl>
+</div><div class="target" id="hs19-4">
+  <h3>HS19-4 &middot; Unannotated transcripts only</h3>
+  <div class="meta">ptg000016l:1,179,928-1,216,856 &middot; 36,929 bp heterozygous deletion</div>
+  <p data-en="Junction reads in HS19 only; depth 0.6x of the genome mean. No annotated gene, so lower biological priority, but a clean genotype marker for HS19." data-ko="HS19에서만 junction read 검출; depth는 genome 평균의 0.6배. annotation된 유전자는 없어 생물학적 우선순위는 낮지만 HS19 판별 marker로 유용.">Junction reads in HS19 only; depth 0.6x of the genome mean. No annotated gene, so lower biological priority, but a clean genotype marker for HS19.</p>
+  <dl>
+    <dt data-en="Primers" data-ko="Primer">Primers</dt><dd><div class="prim"><span class="n">HS19-4_F</span><span class="seq">ATCCCAACTGCCTCATATAAGG</span></div><div class="prim"><span class="n">HS19-4_Rmut</span><span class="seq">GAGATATCGTATCCAGCAGTCC</span></div><div class="prim"><span class="n">HS19-4_Rref</span><span class="seq">CGTCAACTGCTACCTCAATTCC</span></div></dd>
+    <dt data-en="Product" data-ko="산물">Product</dt><dd>HS2: 652 bp; HS19: 652 + 413 bp</dd>
+    <dt data-en="Reading" data-ko="판독">Reading</dt><dd>Junction 248 nt from F in the 413 bp product; sequence it with HS19-4_Rmut</dd>
+    <dt data-en="Expected" data-ko="기대 결과">Expected</dt><dd data-en="One tube, three primers. HS2: 652 bp only. HS19 (heterozygous): 652 + 413 bp. A HS19 lane with only 652 bp means that DNA lacks the event (the PCR itself worked)." data-ko="한 튜브, 3-primer. HS2: 652 bp만. HS19(heterozygous): 652 + 413 bp. HS19에서 652 bp만 나오면 PCR은 정상이며 그 DNA에 변이가 없는 것.">One tube, three primers. HS2: 652 bp only. HS19 (heterozygous): 652 + 413 bp. A HS19 lane with only 652 bp means that DNA lacks the event (the PCR itself worked).</dd>
+    <dt>Junction</dt><dd class="junc">TGCGCTGCGGGAACTGGCGGCTATACAGCC|ACGGGCGCGTAGGCGCCGCCCAGCGTGCCC</dd>
+  </dl>
+</div>
+  <h3 data-en="Template controls (19 Oct primers)" data-ko="Template 대조군 (10/19 primer)">Template controls (19 Oct primers)</h3>
+  <div class="table-wrap"><table><thead><tr><th>Assay</th><th>F (5′→3′)</th><th>R (5′→3′)</th><th data-en="Product" data-ko="산물">Product</th><th data-en="Purpose" data-ko="목적">Purpose</th></tr></thead><tbody><tr><td>g1875 synonymous control (19 Oct)</td><td class="seq">AGCAGGTTCAGAACACGTAGG</td><td class="seq">GCAAACAGGCGTACAGGATTC</td><td>634 bp</td><td>HS19 template check: ~50% T in HS19</td></tr><tr><td>g6126 intronic control (19 Oct)</td><td class="seq">GCGATCCCAAATGGTGTCTTC</td><td class="seq">AATGATGCACAGGTGGAGGAG</td><td>685 bp</td><td>HS19 template check: ~50% A in HS19</td></tr></tbody></table></div>
+</section>
+
+<section id="evidence">
+  <div class="section-head"><span class="section-num">04</span><h2 data-en="Read evidence" data-ko="Read 근거">Read evidence</h2></div>
+  <p data-en="Alt-allele reads / total reads at each site (or reads that cross each new junction), counted directly in the raw reads of each strain." data-ko="각 위치의 alt read / 전체 read 수(또는 새 junction을 가로지르는 read 수)를 각 균주의 raw read에서 직접 계수한 값입니다.">Alt-allele reads / total reads at each site (or reads that cross each new junction), counted directly in the raw reads of each strain.</p>
+  <div class="table-wrap"><table><thead><tr><th>Target</th><th>HS2 (HS1, 2024 Illumina)</th><th>HS2 2026 HiFi</th><th>ALE (2024 Illumina)</th><th>ALE 2026 HiFi</th><th>HMF-1</th><th>HMF-2</th><th>HS19</th></tr></thead><tbody><tr><td>HMF-1 CWC27 C&gt;A (Ser&gt;Tyr)</td><td>0/94</td><td>0/361</td><td>0/86</td><td>0/296</td><td>35/73</td><td>32/54</td><td>0/85</td></tr><tr><td>HMF-2 ptg000082l:366,796 G&gt;C</td><td>0/64</td><td>0/470</td><td>0/82</td><td>0/575</td><td>44/92</td><td>41/73</td><td>0/65</td></tr><tr><td>HMF-3 ptg000009l:552,143 C&gt;A</td><td>0/77</td><td>0/356</td><td>0/82</td><td>0/500</td><td>36/79</td><td>42/88</td><td>0/93</td></tr><tr><td>HMF-4 inversion junction reads</td><td>0</td><td>0</td><td>0</td><td>0</td><td>34</td><td>25</td><td>0</td></tr><tr><td>HS19-1 g8574 R562Q</td><td>0/96</td><td>0/65</td><td>0/95</td><td>0/103</td><td>0/79</td><td>0/94</td><td>26/58</td></tr><tr><td>HS19-2 g3355 P1044L</td><td>0/54</td><td>0/330</td><td>0/65</td><td>0/299</td><td>0/44</td><td>0/42</td><td>27/76</td></tr><tr><td>HS19-3 27.5 kb deletion junction reads</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>28</td></tr><tr><td>HS19-4 37 kb deletion junction reads</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>30</td></tr><tr><td>Dropped: BioTo scf7180000002030:1,975,538 (present in HS2)</td><td>29/107</td><td>481/1497</td><td>42/143</td><td>621/1753</td><td>57/146</td><td>43/101</td><td>25/84</td></tr></tbody></table></div>
+</section>
+
+<section id="qpcr">
+  <div class="section-head"><span class="section-num">05</span><h2 data-en="qPCR panels" data-ko="qPCR panel">qPCR panels</h2></div>
+  <p data-en="Suggested design: HS2, HMF and HS19 under photoautotrophic control, glucose, glycerol and crude glycerol; sample at mid-exponential phase and early stationary phase; three biological replicates. For HS19, add a sublethal NaOCl pulse on the control medium. Normalise to the three reference genes after checking their stability across carbon sources (carbon source can shift housekeeping genes)." data-ko="제안 설계: HS2, HMF, HS19를 광독립영양 대조군, glucose, glycerol, crude glycerol 조건에서 배양하고 지수기 중반과 정지기 초반에 채취, 생물학적 반복 3회. HS19는 대조 배지에 sublethal NaOCl 처리를 추가합니다. 탄소원에 따라 housekeeping 유전자도 변할 수 있으므로 reference 유전자 3개의 안정성을 확인한 뒤 정규화해 주세요.">Suggested design: HS2, HMF and HS19 under photoautotrophic control, glucose, glycerol and crude glycerol; sample at mid-exponential phase and early stationary phase; three biological replicates. For HS19, add a sublethal NaOCl pulse on the control medium. Normalise to the three reference genes after checking their stability across carbon sources (carbon source can shift housekeeping genes).</p>
+  <p data-en="Expected patterns, to test rather than assume: glucose should raise hexose transporters (HUP) and hexokinase and lower RBCS/LHCB; glycerol should raise glycerol kinase and the G3P dehydrogenases; crude glycerol adds methanol (ADHX, FDH) and free fatty acids/soaps (ACOX, malate synthase). In HS19, the deleted-region genes SATP and LPCAT should read at about half the HS2 level if expression follows copy number. In HMF, the ABC transporter at the inversion tests whether the inverted copy is still expressed." data-ko="검증할 가설: glucose에서는 hexose transporter(HUP)와 hexokinase 증가, RBCS/LHCB 감소; glycerol에서는 glycerol kinase와 G3P dehydrogenase 증가; crude glycerol은 methanol(ADHX, FDH)과 유리지방산/비누(ACOX, malate synthase) 반응이 추가될 것으로 예상합니다. HS19에서 결실 구간의 SATP, LPCAT은 copy 수를 따른다면 HS2의 약 절반으로 측정될 것이며, HMF에서는 inversion 위치의 ABC transporter 발현으로 뒤집힌 copy의 발현 여부를 확인합니다.">Expected patterns, to test rather than assume: glucose should raise hexose transporters (HUP) and hexokinase and lower RBCS/LHCB; glycerol should raise glycerol kinase and the G3P dehydrogenases; crude glycerol adds methanol (ADHX, FDH) and free fatty acids/soaps (ACOX, malate synthase). In HS19, the deleted-region genes SATP and LPCAT should read at about half the HS2 level if expression follows copy number. In HMF, the ABC transporter at the inversion tests whether the inverted copy is still expressed.</p>
+  <p data-en="All new pairs span an exon junction on RNA-seq transcripts placed on the 2026 genome, give no genomic product up to 1 kb in any of the 8 assemblies, and amplify one transcript locus only. Pairs marked unverified are kept from 19 Oct because no RNA-seq transcript covers those genes; check their melt curves and a no-RT control first." data-ko="모든 신규 primer는 2026 genome 위 RNA-seq transcript의 exon junction에 걸치며, 8개 assembly 모두에서 1 kb 이하 genomic 산물이 없고 하나의 transcript locus만 증폭합니다. unverified 표시는 RNA-seq transcript가 없어 10/19 primer를 유지한 것이므로 melt curve와 no-RT 대조군을 먼저 확인해 주세요.">All new pairs span an exon junction on RNA-seq transcripts placed on the 2026 genome, give no genomic product up to 1 kb in any of the 8 assemblies, and amplify one transcript locus only. Pairs marked unverified are kept from 19 Oct because no RNA-seq transcript covers those genes; check their melt curves and a no-RT control first.</p>
+  <div class="table-wrap"><table><thead><tr><th data-en="Gene" data-ko="유전자">Gene</th><th>F (5′→3′)</th><th>R (5′→3′)</th><th>bp</th><th data-en="Source" data-ko="출처">Source</th></tr></thead><tbody><tr class="group"><td colspan="5">Glucose</td></tr><tr><td><span class="gene">HUP3</span><br><small>Hexose/H+ symporter (Chlorella HUP family); glucose uptake</small></td><td class="seq">GGAGAGCATGGACTCGTTTC</td><td class="seq">CATCAAAGGTGCAGTAGGGG</td><td>98</td><td><small>New (3 Dec), RNA-seq transcript HUP3</small></td></tr><tr><td><span class="gene">HUP2</span><br><small>Hexose/H+ symporter, second locus</small></td><td class="seq">CAGATGACCATGACCATCGG</td><td class="seq">CATCTGTTCGAGGTACAGCG</td><td>156</td><td><small>New (3 Dec), RNA-seq transcript HUP2</small></td></tr><tr><td><span class="gene">HXK1</span><br><small>Hexokinase; first step of glucose use</small></td><td class="seq">GCAGAGGAAGCCTGTATGTG</td><td class="seq">TTTGTGCAGGTCAACTCACC</td><td>128</td><td><small>New (3 Dec), RNA-seq transcript HXK1</small></td></tr><tr><td><span class="gene">G6PD</span><br><small>Glucose-6-P dehydrogenase; oxidative pentose phosphate pathway (NADPH)</small></td><td class="seq">CGACAACACGAACATGCATG</td><td class="seq">GCAGAACCTTGACCTTCTCG</td><td>143</td><td><small>New (3 Dec), RNA-seq transcript G6PD</small></td></tr><tr class="group"><td colspan="5">Glycerol</td></tr><tr><td><span class="gene">GLPK</span><br><small>Glycerol kinase; entry of glycerol into metabolism</small></td><td class="seq">GTGTATGGGTGCGTCAAGG</td><td class="seq">TTCTTGGCTTCAGACACTGC</td><td>116</td><td><small>New (3 Dec), RNA-seq transcript GLPK</small></td></tr><tr><td><span class="gene">GPDA</span><br><small>NAD-dependent glycerol-3-P dehydrogenase (G3P &lt;-&gt; DHAP)</small></td><td class="seq">AGTAAGGTGCATGCGATGAC</td><td class="seq">TCAACACGACCACAGATGTG</td><td>154</td><td><small>New (3 Dec), RNA-seq transcript GPDA</small></td></tr><tr><td><span class="gene">SDP6</span><br><small>FAD-dependent mitochondrial G3P dehydrogenase (G3P shuttle)</small></td><td class="seq">TTGCCCAGAATTACGTGGTG</td><td class="seq">CGTAGGAAGCGACAAGGTAC</td><td>78</td><td><small>New (3 Dec), RNA-seq transcript SDP6</small></td></tr><tr><td><span class="gene">TPIS</span><br><small>Triose-phosphate isomerase; DHAP into glycolysis</small></td><td class="seq">GTCAATGTAGGACATGGCGG</td><td class="seq">ACATTCGCATGGTCAAGGAG</td><td>89</td><td><small>New (3 Dec), RNA-seq transcript TPIS</small></td></tr><tr class="group"><td colspan="5">Crude glycerol</td></tr><tr><td><span class="gene">ADHX</span><br><small>S-(hydroxymethyl)glutathione dehydrogenase; formaldehyde from methanol</small></td><td class="seq">CATTAGTGGCCAACCTGACC</td><td class="seq">ACTCGATGGGCTTGAGGG</td><td>121</td><td><small>New (3 Dec), RNA-seq transcript ADHX</small></td></tr><tr><td><span class="gene">FDH</span><br><small>Formate dehydrogenase; last step of methanol oxidation</small></td><td class="seq">GATCTCAGAGCTGAACGTGC</td><td class="seq">GGCTGAGAACGAGATGGAAC</td><td>145</td><td><small>New (3 Dec), RNA-seq transcript FDH</small></td></tr><tr><td><span class="gene">ACOX</span><br><small>Acyl-CoA oxidase; beta-oxidation of free fatty acids/soaps</small></td><td class="seq">CTGCCGAATCTGCCCTATTC</td><td class="seq">CATACGTCTGGGTGCACTTG</td><td>94</td><td><small>New (3 Dec), RNA-seq transcript ACOX</small></td></tr><tr><td><span class="gene">MASY</span><br><small>Malate synthase; glyoxylate cycle (acetyl-CoA from fatty acids)</small></td><td class="seq">CATGGTCAACAGCCTCCATC</td><td class="seq">GGTTGTTCGTTCGAGGGTAC</td><td>159</td><td><small>New (3 Dec), RNA-seq transcript MASY</small></td></tr><tr class="group"><td colspan="5">Lipid / carbon sink</td></tr><tr><td><span class="gene">DGAT2</span><br><small>Diacylglycerol acyltransferase 2; TAG synthesis</small></td><td class="seq">CAAAGGTGAGTTGCGTATCG</td><td class="seq">GATGAAGGGAATGCCTCACC</td><td>151</td><td><small>New (3 Dec), RNA-seq transcript DGAT2</small></td></tr><tr><td><span class="gene">ACCA</span><br><small>Acetyl-CoA carboxylase carboxyltransferase alpha; fatty acid synthesis</small></td><td class="seq">TCCTTTCAAAGTTTGGCCCC</td><td class="seq">CCATTCTCCTCAGCCACTTG</td><td>124</td><td><small>New (3 Dec), RNA-seq transcript ACCA</small></td></tr><tr class="group"><td colspan="5">Photosynthesis</td></tr><tr><td><span class="gene">RBCS</span><br><small>Rubisco small subunit; repressed when organic carbon is supplied</small></td><td class="seq">CAGGTGGACTACATCGTGAAC</td><td class="seq">CTTCCACATGGTCCAGTAGC</td><td>147</td><td><small>New (3 Dec), RNA-seq transcript RBS3</small></td></tr><tr><td><span class="gene">LHCB</span><br><small>Light-harvesting complex II protein; photosynthetic down-regulation</small></td><td class="seq">TGATCGTCCAGGTGATCCTC</td><td class="seq">CTCCTTGACCTTCAGCTCAG</td><td>158</td><td><small>New (3 Dec), RNA-seq transcript CB2</small></td></tr><tr class="group"><td colspan="5">HS19 locus</td></tr><tr><td><span class="gene">SATP</span><br><small>Serine acetyltransferase (cysteine/glutathione synthesis); inside the putative heterozygous 27.5 kb deletion</small></td><td class="seq">GCTCGATGTAAGGACGGATG</td><td class="seq">GGCCCTCTTCCGTTTGTATC</td><td>89</td><td><small>New (3 Dec), RNA-seq transcript SATP</small></td></tr><tr><td><span class="gene">LPCAT</span><br><small>Lysophospholipid acyltransferase; inside the same putative deletion</small></td><td class="seq">TACTCTTCAGGCGTCCGAAC</td><td class="seq">TCTTCGATCAGCGGTTTCAC</td><td>140</td><td><small>New (3 Dec), RNA-seq transcript LPCT4</small></td></tr><tr class="group"><td colspan="5">HMF locus</td></tr><tr><td><span class="gene">ABCA (AB5A)</span><br><small>ABC transporter A family; 5&#x27; exons covered by the HMF 1.7 kb inversion</small></td><td class="seq">TACTGCGTCATGTACTGCTG</td><td class="seq">CAGCCTGTAAAGCAAGGGAG</td><td>121</td><td><small>New (3 Dec), RNA-seq transcript AB5A</small></td></tr><tr><td><span class="gene">CWC27</span><br><small>Spliceosome-associated cyclophilin; carries the HMF exonic SNV</small></td><td class="seq">AGGATTTGTCATGCACCACC</td><td class="seq">AGACCTCGAAGCCTCGTAC</td><td>92</td><td><small>New (3 Dec), RNA-seq transcript CWC27</small></td></tr><tr class="group"><td colspan="5">HS19 mutated gene</td></tr><tr><td><span class="gene">g8574 Receptor-like serine/threonine-protein kinase At1g78530 (33.8% id)</span> <span class="pill pending">unverified</span><br><small>mutated gene (HS19 R562Q)</small></td><td class="seq">TCAAGGTGGGAAACGAGACG</td><td class="seq">CAGGTAGTAGATGGCCGCTG</td><td></td><td><small>19 Oct pair kept: no RNA-seq transcript at this locus (unverified)</small></td></tr><tr><td><span class="gene">g3355 La-related protein 1A (34.2% id)</span><br><small>mutated gene (HS19 P1044L)</small></td><td class="seq">CTCCAAGATGAACGCCGAG</td><td class="seq">CCTCAACAACGCTAGACACC</td><td>125</td><td><small>redesigned on RNA-seq transcript (replaces 19 Oct pair)</small></td></tr><tr class="group"><td colspan="5">NaOCl / ROS (core)</td></tr><tr><td><span class="gene">g6186 Catalase isozyme C (73.3% id)</span><br><small>oxidant detox</small></td><td class="seq">AAGTTCATGAACCCGTCGTG</td><td class="seq">GTGAGCCATACAGCGATGAC</td><td>154</td><td><small>redesigned on RNA-seq transcript (replaces 19 Oct pair)</small></td></tr><tr><td><span class="gene">g2068 2-Cys peroxiredoxin BAS1, chloroplastic (76.9% id)</span><br><small>peroxide/Cys redox</small></td><td class="seq">GACCTGAAGCGCGAGATCAG</td><td class="seq">GTCAATGATGAACAGGCCGC</td><td>81</td><td><small>19 Oct pair, confirmed on RNA-seq transcript</small></td></tr><tr><td><span class="gene">g8501 Superoxide dismutase (61.2% id)</span><br><small>ROS dismutation (mito)</small></td><td class="seq">CCACCTTCCACACTTCCTTC</td><td class="seq">ACAAAGAAGCTGGTCGTGAC</td><td>157</td><td><small>redesigned on RNA-seq transcript (replaces 19 Oct pair)</small></td></tr><tr><td><span class="gene">g4547 Probable phospholipid hydroperoxide glutathione peroxidase (60.1% id)</span> <span class="pill pending">unverified</span><br><small>lipid-peroxide repair</small></td><td class="seq">TTCCCCTGCAACCAGTTTGG</td><td class="seq">GGCCCTTCAGGTAGTCGAAC</td><td></td><td><small>19 Oct pair kept: no RNA-seq transcript at this locus (unverified)</small></td></tr><tr><td><span class="gene">g5886 Peptide methionine sulfoxide reductase (63.9% id)</span><br><small>Met-sulfoxide repair (HOCl target)</small></td><td class="seq">TATGCGCTTTTCCAGGTGTC</td><td class="seq">GTAGTAGATGCCGCTTCTGC</td><td>123</td><td><small>redesigned on RNA-seq transcript (replaces 19 Oct pair)</small></td></tr><tr><td><span class="gene">g772 Heat shock 70 kDa protein 6, chloroplastic (77.4% id)</span> <span class="pill pending">unverified</span><br><small>chaperone (plastid HSP70)</small></td><td class="seq">AAGATCTCCCACAAGCAGCC</td><td class="seq">AGCACGATGTCAGACACCTC</td><td></td><td><small>19 Oct pair kept: no RNA-seq transcript at this locus (unverified)</small></td></tr><tr class="group"><td colspan="5">NaOCl / ROS (extended)</td></tr><tr><td><span class="gene">g4143 Superoxide dismutase (58.1% id)</span> <span class="pill pending">unverified</span><br><small>ROS dismutation (plastid)</small></td><td class="seq">TTGTCGAGGCCTTCAAGACC</td><td class="seq">TCCAGGTAGTAGGCGTGCTC</td><td></td><td><small>19 Oct pair kept: no RNA-seq transcript at this locus (unverified)</small></td></tr><tr><td><span class="gene">g1159 Glutathione reductase, chloroplastic (56.3% id)</span><br><small>glutathione recycling</small></td><td class="seq">GGCAGCATCGATGTCTACAC</td><td class="seq">GAACGTCTTGCCAGGATCTC</td><td>75</td><td><small>redesigned on RNA-seq transcript (replaces 19 Oct pair)</small></td></tr><tr><td><span class="gene">g9201 Heat shock protein 81-1 (75.7% id)</span><br><small>chaperone (HSP90)</small></td><td class="seq">TCAAGGATTACGTGACCCGC</td><td class="seq">TCGGTCATGAACAGCACCTC</td><td>139</td><td><small>19 Oct pair, confirmed on RNA-seq transcript</small></td></tr><tr><td><span class="gene">g2243 Chaperone protein ClpB3, chloroplastic (64.7% id)</span> <span class="pill pending">unverified</span><br><small>chaperone/disaggregase (plastid)</small></td><td class="seq">GACCGACACCATCTCCATCC</td><td class="seq">AGGTCAATCGCCTTGTCTGG</td><td></td><td><small>19 Oct pair kept: RNA-seq transcript at this locus is chimeric (unverified)</small></td></tr><tr><td><span class="gene">g4913 ATP-dependent zinc metalloprotease FTSH 2, chloroplastic (76.0% id)</span><br><small>PSII D1 repair protease</small></td><td class="seq">TCAAGCACATCCGGGAGAAC</td><td class="seq">AATGTTCTCCTGGGGCATGG</td><td>131</td><td><small>19 Oct pair, confirmed on RNA-seq transcript</small></td></tr><tr class="group"><td colspan="5">Reference gene</td></tr><tr><td><span class="gene">g6008 Tubulin alpha chain (98.4% id)</span><br><small>reference gene (existing pair, see master sheet)</small></td><td class="seq">ATGATGGCCAAGTGAGACCC</td><td class="seq">TTTGTCTTGATGGTGGCCAC</td><td>113</td><td><small>redesigned on RNA-seq transcript (replaces 19 Oct pair)</small></td></tr><tr><td><span class="gene">g2864 TATA-box-binding protein (78.1% id)</span><br><small>reference gene (existing pair, see master sheet)</small></td><td class="seq">CATCTACCGGATGGCTGACC</td><td class="seq">CTATCATGCCTCCCTTGCGG</td><td>152</td><td><small>19 Oct pair, confirmed on RNA-seq transcript</small></td></tr><tr><td><span class="gene">g900 60S ribosomal protein L18a-2 (68% id)</span><br><small>reference gene (existing pair, see master sheet)</small></td><td class="seq">CAAGTTCTGGTGAGTCCTGC</td><td class="seq">GTAGTTCTTCACGGTGGTGG</td><td>109</td><td><small>redesigned on RNA-seq transcript (replaces 19 Oct pair)</small></td></tr></tbody></table></div>
+</section>
+
+<section id="methods">
+  <div class="section-head"><span class="section-num">06</span><h2 data-en="How targets were chosen; 2015 vs 2026" data-ko="대상 선정 방법; 2015 vs 2026">How targets were chosen; 2015 vs 2026</h2></div>
+  <p data-en="HMF: BioTo&#x27;s 2023 and 2024 calls (made on the 2015 HS2 assembly) were translated onto the 2026 genome by their flanking sequence, combined with the September HMF analysis on the 2026 genome, and every candidate was re-counted in the raw HMF, HS2, ALE and HS19 reads. One BioTo call (scf7180000002030:1,975,538) was dropped because HS2 itself carries it. HS19: the September analysis on the 2026 genome supplied the missense calls and the deletion candidates; junction reads were searched directly in the raw reads." data-ko="HMF: BioTo 2023, 2024 결과(2015 HS2 assembly 기준)를 flanking 서열로 2026 genome에 옮기고 9월 HMF 분석과 합친 뒤, 모든 후보를 HMF, HS2, ALE, HS19 raw read에서 다시 계수했습니다. BioTo 후보 하나(scf7180000002030:1,975,538)는 HS2에도 있어 제외했습니다. HS19: 2026 genome 기반 9월 분석의 missense와 결실 후보를 사용하고, junction read는 raw read에서 직접 찾았습니다.">HMF: BioTo&#x27;s 2023 and 2024 calls (made on the 2015 HS2 assembly) were translated onto the 2026 genome by their flanking sequence, combined with the September HMF analysis on the 2026 genome, and every candidate was re-counted in the raw HMF, HS2, ALE and HS19 reads. One BioTo call (scf7180000002030:1,975,538) was dropped because HS2 itself carries it. HS19: the September analysis on the 2026 genome supplied the missense calls and the deletion candidates; junction reads were searched directly in the raw reads.</p>
+  <p data-en="2015 vs 2026 HS2: only the 2015 assembly and gene models are on the I: drive, not the 2015 raw reads. A single 2015 assembly cannot separate mutations that accumulated in the HS2 stock from 2015 consensus errors. If the 2015 raw reads can be recovered from the sequencing provider, the same read-level comparison used here would show which differences are real." data-ko="2015 vs 2026 HS2: I: 드라이브에는 2015 assembly와 gene model만 있고 raw read는 없습니다. assembly 하나만으로는 HS2 stock에 누적된 변이와 2015 consensus 오류를 구분할 수 없습니다. 2015 raw read를 시퀀싱 업체에서 다시 받을 수 있다면 여기서 사용한 read 수준 비교로 실제 변이를 확인할 수 있습니다.">2015 vs 2026 HS2: only the 2015 assembly and gene models are on the I: drive, not the 2015 raw reads. A single 2015 assembly cannot separate mutations that accumulated in the HS2 stock from 2015 consensus errors. If the 2015 raw reads can be recovered from the sequencing provider, the same read-level comparison used here would show which differences are real.</p>
+</section>
+
+<footer data-en="Primer screen: every Sanger/PCR set gives exactly the expected product(s) in 8 assemblies (HS2 and ALE primary, hap1, hap2; NICEM HS2 and ALE), with up to 3 mismatches per primer and an exact 3′-terminal 10 nt. Read counts come from scanning the raw reads for allele-specific 31-mers and breakpoint anchors. Not yet tested at the bench. 2026-12-03." data-ko="Primer 검증: 모든 Sanger/PCR 세트가 8개 assembly(HS2·ALE primary, hap1, hap2; NICEM HS2·ALE)에서 기대 산물만 생성(primer당 mismatch 3개 이하, 3′ 말단 10 nt 일치). read 수는 raw read에서 allele 특이 31-mer와 breakpoint anchor를 검색한 값입니다. 실험 검증 전. 2026-12-03.">Primer screen: every Sanger/PCR set gives exactly the expected product(s) in 8 assemblies (HS2 and ALE primary, hap1, hap2; NICEM HS2 and ALE), with up to 3 mismatches per primer and an exact 3′-terminal 10 nt. Read counts come from scanning the raw reads for allele-specific 31-mers and breakpoint anchors. Not yet tested at the bench. 2026-12-03.</footer>
+</div>
+<script>
+(function () {
+  function apply() {
+    if (location.hash && location.hash !== "#kr" && location.hash !== "#en") return;
+    var ko = location.hash === "#kr";
+    document.documentElement.lang = ko ? "ko" : "en";
+    document.querySelectorAll("[data-en]").forEach(function (el) { el.textContent = ko ? el.getAttribute("data-ko") : el.getAttribute("data-en"); });
+    document.getElementById("lang-en").setAttribute("aria-current", ko ? "false" : "true");
+    document.getElementById("lang-kr").setAttribute("aria-current", ko ? "true" : "false");
+  }
+  window.addEventListener("hashchange", apply); apply();
+  document.querySelectorAll(".seq").forEach(function (el) {
+    var seq = el.textContent.trim(); var b = document.createElement("button");
+    b.className = "copy"; b.type = "button"; b.textContent = "Copy"; b.setAttribute("aria-label", "Copy " + seq);
+    b.addEventListener("click", function () {
+      var done = function () { b.textContent = "Copied"; setTimeout(function () { b.textContent = "Copy"; }, 1400); };
+      var sel = function () { var r = document.createRange(); r.selectNodeContents(el.firstChild); var s = getSelection(); s.removeAllRanges(); s.addRange(r); };
+      try { navigator.clipboard.writeText(seq).then(done, sel); } catch (e) { sel(); }
+    });
+    el.appendChild(b);
+  });
+})();
+</script>
+</body>
+</html>
