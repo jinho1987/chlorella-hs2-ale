@@ -46,5 +46,5 @@ sequence deposit.
 
 ## Reuse
 
-See [`LICENSE`](LICENSE): code is MIT, and the figures, pages and data files are
-CC BY 4.0. Sequencing accessions will be added after deposition.
+Code is MIT ([`LICENSE`](LICENSE)); the figures, pages and data files are CC BY
+4.0 ([`LICENSE-DATA`](LICENSE-DATA)). Sequencing accessions will be added after deposition.
