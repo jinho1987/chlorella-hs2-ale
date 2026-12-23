@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HS19 epigenome: first direct methylation profile</title>
+<meta name="description" content="Direct 5mC, 5hmC and 6mA profile of Chlorella sp. HS19 from PacBio HiFi reads, and what is still needed to compare it with HS2 and ALE.">
+<style>
+:root {
+  --paper: #F6F7F3; --paper-raised: #FFFFFF; --ink: #16211D; --ink-soft: #4B5A50; --ink-faint: #7C8A80;
+  --line: #DCE2DA; --line-strong: #C7D0C3;
+  --accent: #1E6E5C; --accent-ink: #14503F; --accent-wash: #E4EFEA;
+  --status-confirmed: #1E6E5C; --status-confirmed-wash: #E4EFEA;
+  --status-pending: #B8763A; --status-pending-wash: #F5E7D8;
+  --status-open: #A8433A; --status-open-wash: #F5E0DD;
+  --mono: ui-monospace, "SF Mono", "Cascadia Code", "Consolas", "Liberation Mono", monospace;
+  --serif: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, ui-serif, serif;
+  --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #10160F; --paper-raised: #161D15; --ink: #E7ECE4; --ink-soft: #A9B7AD; --ink-faint: #748078;
+    --line: #263129; --line-strong: #34412F;
+    --accent: #4FBFA0; --accent-ink: #8AD9C0; --accent-wash: #173029;
+    --status-confirmed: #4FBFA0; --status-confirmed-wash: #173029;
+    --status-pending: #D99B5C; --status-pending-wash: #2B2216;
+    --status-open: #E08079; --status-open-wash: #2C1917;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #10160F; --paper-raised: #161D15; --ink: #E7ECE4; --ink-soft: #A9B7AD; --ink-faint: #748078;
+  --line: #263129; --line-strong: #34412F;
+  --accent: #4FBFA0; --accent-ink: #8AD9C0; --accent-wash: #173029;
+  --status-confirmed: #4FBFA0; --status-confirmed-wash: #173029;
+  --status-pending: #D99B5C; --status-pending-wash: #2B2216;
+  --status-open: #E08079; --status-open-wash: #2C1917;
+}
+:root[data-theme="light"] {
+  --paper: #F6F7F3; --paper-raised: #FFFFFF; --ink: #16211D; --ink-soft: #4B5A50; --ink-faint: #7C8A80;
+  --line: #DCE2DA; --line-strong: #C7D0C3;
+  --accent: #1E6E5C; --accent-ink: #14503F; --accent-wash: #E4EFEA;
+  --status-confirmed: #1E6E5C; --status-confirmed-wash: #E4EFEA;
+  --status-pending: #B8763A; --status-pending-wash: #F5E7D8;
+  --status-open: #A8433A; --status-open-wash: #F5E0DD;
+}
+* { box-sizing: border-box; }
+body { background: var(--paper); margin: 0; }
+a { color: var(--accent); }
+.doc { font-family: var(--serif); color: var(--ink); max-width: 900px; margin: 0 auto; padding: 4rem 2.5rem 6rem; line-height: 1.62; }
+.doc p { max-width: 68ch; }
+h1, h2, h3, h4 { font-family: var(--serif); color: var(--ink); }
+.backlink { font-family: var(--sans); font-size: 0.78rem; color: var(--ink-faint); text-decoration: none; margin-bottom: 1.6rem; display: inline-block; }
+.backlink:hover { color: var(--accent); }
+.masthead { border-bottom: 2px solid var(--ink); padding-bottom: 1.4rem; margin-bottom: 2.4rem; }
+.eyebrow { font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.11em; text-transform: uppercase; color: var(--accent-ink); font-weight: 600; margin: 0 0 0.6rem; }
+.masthead h1 { font-size: 1.9rem; margin: 0 0 0.8rem; line-height: 1.25; }
+.masthead .dek { font-size: 1.05rem; color: var(--ink-soft); margin: 0 0 1rem; max-width: 68ch; font-family: var(--sans); }
+.meta-row { display: flex; flex-wrap: wrap; gap: 1.4rem; font-family: var(--mono); font-size: 0.76rem; color: var(--ink-faint); }
+.meta-row strong { color: var(--ink-soft); font-weight: 600; }
+nav.toc { font-family: var(--sans); font-size: 0.86rem; background: var(--paper-raised); border: 1px solid var(--line); padding: 1.1rem 1.4rem; margin: 2rem 0 3rem; border-radius: 3px; }
+nav.toc .label { font-family: var(--mono); font-size: 0.68rem; letter-spacing: 0.09em; text-transform: uppercase; color: var(--ink-faint); margin-bottom: 0.6rem; }
+nav.toc ol { margin: 0; padding-left: 1.2rem; columns: 2; }
+nav.toc a { text-decoration: none; color: var(--ink-soft); }
+nav.toc a:hover { color: var(--accent); }
+section { margin-bottom: 3.2rem; }
+.section-head { display: flex; align-items: baseline; gap: 0.7rem; margin-bottom: 1.1rem; border-bottom: 1px solid var(--line-strong); padding-bottom: 0.5rem; }
+.section-num { font-family: var(--mono); font-size: 0.72rem; color: var(--ink-faint); letter-spacing: 0.06em; }
+.thesis { background: var(--paper-raised); border-left: 3px solid var(--accent); padding: 1.3rem 1.6rem; border-radius: 2px; font-size: 1.03rem; }
+.thesis .label { font-family: var(--mono); font-size: 0.7rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent-ink); font-weight: 700; margin-bottom: 0.5rem; }
+.stat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); margin: 1.4rem 0; font-family: var(--sans); }
+.stat { background: var(--paper-raised); padding: 1rem 1.1rem; }
+.stat .k { font-size: 0.68rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-faint); margin-bottom: 0.35rem; }
+.stat .v { font-variant-numeric: tabular-nums; font-size: 1.32rem; font-weight: 600; color: var(--ink); font-family: var(--serif); }
+.stat .v small { font-size: 0.62em; color: var(--ink-faint); font-weight: 400; font-family: var(--sans); }
+.stat .delta { font-size: 0.76rem; color: var(--accent-ink); margin-top: 0.2rem; }
+table { border-collapse: collapse; width: 100%; font-family: var(--sans); font-size: 0.85rem; }
+.table-wrap { overflow-x: auto; margin: 1.2rem 0; border: 1px solid var(--line); }
+th, td { padding: 0.6rem 0.8rem; text-align: left; border-bottom: 1px solid var(--line); vertical-align: top; }
+thead th { background: var(--accent-wash); color: var(--accent-ink); font-size: 0.7rem; letter-spacing: 0.05em; text-transform: uppercase; font-weight: 700; border-bottom: 1px solid var(--line-strong); }
+tbody tr:last-child td { border-bottom: none; }
+tbody tr:hover { background: var(--paper-raised); }
+td .locus { font-family: var(--mono); font-size: 0.79rem; color: var(--ink-soft); white-space: nowrap; }
+td .gene { font-family: var(--mono); font-weight: 700; color: var(--ink); }
+td code { font-family: var(--mono); font-size: 0.82em; background: var(--accent-wash); color: var(--accent-ink); padding: 0.1em 0.35em; border-radius: 2px; }
+.pill { display: inline-flex; align-items: center; gap: 0.35em; font-family: var(--sans); font-size: 0.68rem; font-weight: 700; letter-spacing: 0.03em; text-transform: uppercase; padding: 0.22em 0.6em; border-radius: 3px; white-space: nowrap; }
+.pill.confirmed { background: var(--status-confirmed-wash); color: var(--status-confirmed); }
+.pill.pending { background: var(--status-pending-wash); color: var(--status-pending); }
+.pill.open { background: var(--status-open-wash); color: var(--status-open); }
+.pill::before { content: "\25CF"; font-size: 0.7em; }
+.matrix-cell-yes { color: var(--status-confirmed); font-weight: 700; text-align: center; }
+.matrix-cell-partial { color: var(--status-pending); font-weight: 700; text-align: center; }
+.matrix-cell-no { color: var(--ink-faint); text-align: center; }
+.callout { border: 1px solid var(--status-pending); background: var(--status-pending-wash); border-radius: 3px; padding: 1.2rem 1.5rem; margin: 1.4rem 0; }
+.callout.good { border-color: var(--accent); background: var(--accent-wash); }
+.callout.bad { border-color: var(--status-open); background: var(--status-open-wash); }
+.callout .label { font-family: var(--mono); font-size: 0.7rem; letter-spacing: 0.08em; text-transform: uppercase; font-weight: 700; color: var(--status-pending); margin-bottom: 0.6rem; }
+.callout.good .label { color: var(--accent-ink); }
+.callout.bad .label { color: var(--status-open); }
+.callout ul { margin: 0; padding-left: 1.2rem; } .callout li { margin-bottom: 0.5rem; } .callout li:last-child { margin-bottom: 0; }
+.gene-card { border: 1px solid var(--line); border-radius: 3px; padding: 1.1rem 1.4rem; margin-bottom: 1rem; background: var(--paper-raised); }
+.gene-card.retracted { opacity: 0.6; }
+.gene-card h4 { margin: 0 0 0.3rem; font-size: 1.05rem; }
+.gene-card .strike { text-decoration: line-through; }
+.gene-card .desc { font-family: var(--sans); font-size: 0.86rem; color: var(--ink-soft); margin-bottom: 0.7rem; }
+.metric-row { display: flex; flex-wrap: wrap; gap: 1.2rem; font-family: var(--sans); }
+.metric-row .m { }
+.metric-row .m .mv { font-family: var(--serif); font-weight: 700; font-size: 1.05rem; }
+.metric-row .m .ml { font-size: 0.68rem; color: var(--ink-faint); text-transform: uppercase; letter-spacing: 0.03em; }
+.fold-gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 0.9rem; margin: 0.9rem 0 0.3rem; }
+.fold-gallery figure { margin: 0; }
+.fold-gallery img { width: 100%; display: block; border: 1px solid var(--line); border-radius: 3px; background: #fff; }
+.fold-gallery figcaption { font-family: var(--sans); font-size: 0.66rem; color: var(--ink-faint); text-align: center; margin-top: 0.35rem; text-transform: uppercase; letter-spacing: 0.03em; }
+.gallery-label { font-family: var(--sans); font-size: 0.68rem; color: var(--ink-faint); text-transform: uppercase; letter-spacing: 0.05em; margin: 0.8rem 0 0.2rem; font-weight: 600; }
+.pipeline-stage { display: grid; grid-template-columns: 190px 1fr; gap: 1rem; padding: 0.9rem 0; border-top: 1px solid var(--line); align-items: start; }
+.pipeline-stage:first-child { border-top: none; }
+.pipeline-stage .stage-name { font-family: var(--sans); font-size: 0.78rem; font-weight: 700; color: var(--accent-ink); text-transform: uppercase; letter-spacing: 0.03em; padding-top: 0.15rem; }
+.pipeline-stage .stage-detail { font-family: var(--sans); font-size: 0.88rem; color: var(--ink-soft); }
+.pipeline-stage .stage-detail p { max-width: none; font-size: inherit; margin-bottom: 0.4rem; }
+.pipeline-stage code { font-family: var(--mono); font-size: 0.82em; background: var(--paper-raised); border: 1px solid var(--line); color: var(--ink); padding: 0.12em 0.4em; border-radius: 2px; }
+footer { margin-top: 3.5rem; padding-top: 1.4rem; border-top: 1px solid var(--line); font-family: var(--sans); font-size: 0.74rem; color: var(--ink-faint); }
+@media (max-width: 600px) {
+  .doc { padding: 2.4rem 1.2rem 4rem; }
+  .masthead h1 { font-size: 1.55rem; }
+  nav.toc ol { columns: 1; }
+  .pipeline-stage { grid-template-columns: 1fr; gap: 0.3rem; }
+}
+
+.fig { margin: 1.6rem 0; } .fig img { width: 100%; border: 1px solid var(--line); border-radius: 3px; background: #fff; }
+.fig figcaption { font-family: var(--sans); font-size: 0.8rem; color: var(--ink-soft); margin-top: 0.5rem; }
+.fig figcaption b { color: var(--ink); }
+</style>
+</head>
+<body>
+<main class="doc">
+
+<a class="backlink" href="index.html#methylation">&larr; Back to project summary</a>
+
+<header class="masthead">
+  <p class="eyebrow">Epigenetics &middot; HS19 &middot; PacBio HiFi &middot; 2026-12-24</p>
+  <h1>HS19 epigenome: first direct methylation profile</h1>
+  <p class="dek">HS19 now has direct methylation calls. Its nuclear genome is heavily CpG-methylated except at gene starts, where a second mark, 6mA, appears instead. The comparison with HS2 and ALE cannot be made yet, because the files we hold for those strains no longer contain the methylation signal.</p>
+  <div class="meta-row">
+    <span><strong>Sample:</strong> HS19, one library</span>
+    <span><strong>Data:</strong> 31.9 Gb HiFi, 3.15 million reads, about 514&times; depth</span>
+    <span><strong>Status:</strong> goal 1 first pass done; goals 2 and 3 blocked</span>
+  </div>
+</header>
+
+<section id="goals">
+<div class="section-head"><h2>Where the three goals stand</h2></div>
+<div class="table-wrap"><table>
+<thead><tr><th scope="col">Goal</th><th scope="col">Status</th><th scope="col">What we have</th><th scope="col">What is missing</th></tr></thead>
+<tbody>
+<tr><td>1. Epigenetic profile of HS19</td><td><span class="pill confirmed">First pass done</span></td><td>Genome-wide 5mC, 5hmC and 6mA profile (this page)</td><td>Biological replicates and a bench check</td></tr>
+<tr><td>2. Same analysis for HS2 and ALE</td><td><span class="pill open">Blocked</span></td><td>HiFi reads as FASTQ, assemblies and gene models</td><td>The original HiFi BAM files; FASTQ does not carry methylation</td></tr>
+<tr><td>3. HS19 vs. HS2 (vs. ALE)</td><td><span class="pill open">Blocked by goal 2</span></td><td>Shared coordinates: 99.3% of HS2 and 98.1% of ALE CpG sites align to a CpG in HS19</td><td>Methylation calls for HS2 and ALE, and replicates</td></tr>
+</tbody></table></div>
+</section>
+
+<nav class="toc" aria-label="Contents">
+  <div class="label">Contents</div>
+  <ol>
+    <li><a href="#fivemc">5mC: high, except at gene starts</a></li>
+    <li><a href="#sixma">6mA: rare, and concentrated at gene starts</a></li>
+    <li><a href="#fivehmc">5hmC: no evidence above background</a></li>
+    <li><a href="#compare">Why HS2 and ALE cannot be compared yet</a></li>
+    <li><a href="#limits">Limits of this analysis</a></li>
+    <li><a href="#jobs">Leftover jobs</a></li>
+    <li><a href="#methods">Data and methods</a></li>
+  </ol>
+</nav>
+
+<section id="fivemc">
+<div class="section-head"><span class="section-num">01</span><h2>5mC: high, except at gene starts</h2></div>
+<p>Across 3.76 million nuclear CpG sites, the mean methylation level is <b>73%</b>, and 83% of sites are methylated in at least half of the reads. The AT-rich contigs, which are probably chloroplast and mitochondrial DNA, average 19%. We use them as an internal low-methylation reference: the high nuclear level is not simply the caller labelling everything as methylated.</p>
+<figure class="fig">
+  <img src="assets/hs19_5mC_overview.png" width="1800" height="690" style="height:auto" alt="Left: distribution of methylation level per CpG site, peaking near 90 percent in nuclear contigs and below 25 percent in AT-rich contigs. Right: mean 5mC by genomic region." loading="lazy">
+  <figcaption><b>Figure 1.</b> <b>A</b>, methylation level per CpG site, in 2.5-point bins. <b>B</b>, mean level by region in nuclear contigs; the dashed line is the AT-rich contig mean.</figcaption>
+</figure>
+<div class="table-wrap"><table>
+<thead><tr><th scope="col">Region (nuclear contigs)</th><th scope="col">CpG sites</th><th scope="col">Mean 5mC level</th></tr></thead>
+<tbody>
+<tr><td>Intergenic</td><td>466,896</td><td>65.4%</td></tr>
+<tr><td>500 bp upstream</td><td>279,138</td><td>38.9%</td></tr>
+<tr><td>Intron</td><td>1,447,494</td><td>76.2%</td></tr>
+<tr><td>Coding sequence</td><td>1,570,982</td><td>77.8%</td></tr>
+<tr><td>AT-rich contigs (reference)</td><td>25,724</td><td>19.0%</td></tr>
+</tbody></table></div>
+<p>Methylation falls to about 32% around gene starts and recovers to nearly 80% within 1 kb inside the gene. The pattern is widespread: 96% of 11,572 nuclear genes have a gene-body level above 50%, and only 5 are below 20%. We found 11,836 low-methylation stretches (at least 10 consecutive CpGs, each below 20%), and 79% lie within 300 bp of a gene start, against 17% for random positions.</p>
+<figure class="fig">
+  <img src="assets/hs19_5mC_genes.png" width="1800" height="660" style="height:auto" alt="Mean 5mC level from 2 kb before to 2 kb after gene starts and gene ends. It drops to about 32 percent at gene starts and about 59 percent just after gene ends." loading="lazy">
+  <figcaption><b>Figure 2.</b> Mean 5mC level around gene starts (<b>A</b>) and ends (<b>B</b>), 50 bp bins, nuclear contigs. Gene models cover coding sequence only, so &ldquo;gene start&rdquo; means the start codon, not the transcription start site.</figcaption>
+</figure>
+<div class="callout"><div class="label">This changes our October reading</div><p>The <a href="methylation_hints.html">methylation-hints page</a> inferred, from sequence composition alone, that CpG methylation in this lineage was probably low-level. HS19 is directly measured as heavily methylated, so that inference does not hold for HS19. HS2 and ALE may well be similar, since the genomes are nearly identical, but that has not been measured.</p></div>
+</section>
+
+<section id="sixma">
+<div class="section-head"><span class="section-num">02</span><h2>6mA: rare, and concentrated at gene starts</h2></div>
+<p>6mA is uncommon: 17,167 nuclear sites are methylated in at least half of the reads (depth 20 or more). These sites are far from random:</p>
+<ul>
+<li><b>Sequence:</b> 97.5% are followed by T, against 17% of random reported A sites. A T before the A, or an A after the T, is almost never seen (each fewer than 1 in 1,000).</li>
+<li><b>Both strands:</b> 76% have a matching high-confidence site on the opposite strand of the same AT pair.</li>
+<li><b>Position:</b> comparing only ApT sites with each other, 88% of the high-confidence ones lie within 500 bp of a gene start, against 23% of all ApT sites. An ApT near a gene start is about 23 times more likely to carry the mark (3.3% against 0.14%).</li>
+</ul>
+<figure class="fig">
+  <img src="assets/hs19_6mA.png" width="1800" height="690" style="height:auto" alt="Left: share of adenine sites with high 6mA peaks at gene starts. Right: 97 percent of high-confidence sites are ApT, against 17 percent of random sites; 88 percent of high-confidence ApT sites are near gene starts, against 23 percent of all ApT sites." loading="lazy">
+  <figcaption><b>Figure 3.</b> <b>A</b>, share of ApT sites with 6mA in at least half of the reads, around gene starts (50 bp bins). The start codon is left out because ATG itself contains ApT. <b>B</b>, grey bars show 200,000 random reported A sites (left pair) and all reported ApT sites (right pair).</figcaption>
+</figure>
+<p>The same arrangement, 6mA at ApT around transcription start sites, was described in the green alga <i>Chlamydomonas</i>, where it appears to mark active genes (<a href="https://doi.org/10.1016/j.cell.2015.04.010">Fu et al. 2015, <i>Cell</i> 161:879&ndash;892</a>; found through PubMed). That makes a real biological signal the most likely explanation. Whether it marks active genes in HS19 has not been tested.</p>
+</section>
+
+<section id="fivehmc">
+<div class="section-head"><span class="section-num">03</span><h2>5hmC: no evidence above background</h2></div>
+<p>Mean 5hmC is 0.9% in nuclear contigs and 0.8% in the AT-rich contigs. Only 310 of 7.5 million nuclear sites reach 50% of reads. We treat this as caller background and draw no biological conclusion from it.</p>
+</section>
+
+<section id="compare">
+<div class="section-head"><span class="section-num">04</span><h2>Why HS2 and ALE cannot be compared yet</h2></div>
+<p>PacBio stores methylation in the original BAM files. Our HS2 and ALE reads were exported to FASTQ, which keeps only bases and quality scores, so the signal cannot be recovered from them. An October check of more than 70 alignments and a new search of the D: drive on 24 December found no original HiFi BAM for either strain.</p>
+<p>The rest of the comparison is ready. The HS19 assembly aligns to HS2 at 99.93% identity and to ALE at 99.80%, so nearly every CpG can be compared at the same position:</p>
+<div class="table-wrap"><table>
+<thead><tr><th scope="col">Reference</th><th scope="col">Assembly</th><th scope="col">CpG sites</th><th scope="col">Aligned to a CpG in HS19</th></tr></thead>
+<tbody>
+<tr><td>HS2</td><td>51.2 Mb</td><td>3,772,037</td><td>3,746,565 (99.3%)</td></tr>
+<tr><td>ALE</td><td>52.1 Mb</td><td>3,822,837</td><td>3,750,415 (98.1%)</td></tr>
+</tbody></table></div>
+<div class="callout bad"><div class="label">No strain difference is claimed</div><p>Nothing on this page shows that HS19 differs epigenetically from HS2 or ALE. The HS19 pattern could be the normal state of the whole lineage.</p></div>
+</section>
+
+<section id="limits">
+<div class="section-head"><span class="section-num">05</span><h2>Limits of this analysis</h2></div>
+<ul>
+<li><b>One library.</b> Without replicates, no difference between strains could be separated from culture-to-culture variation.</li>
+<li><b>One caller.</b> All calls come from PacBio&rsquo;s jasmine model. No bisulfite, EM-seq or 6mA-specific experiment has confirmed them in this species.</li>
+<li><b>Calls are not zero in unmethylated DNA.</b> The AT-rich contigs still read about 19% for 5mC, so low levels should not be over-interpreted. Their identity as organelle DNA is inferred from base composition, not annotated.</li>
+<li><b>CpG only.</b> Cytosine methylation outside CpG is not covered.</li>
+<li><b>6mA averages are inflated.</b> The delivered table does not list every A in the genome, so we report high-confidence sites, not a genome-wide 6mA percentage.</li>
+</ul>
+</section>
+
+<section id="jobs">
+<div class="section-head"><span class="section-num">06</span><h2>Leftover jobs</h2></div>
+<div class="table-wrap"><table>
+<thead><tr><th scope="col">Priority</th><th scope="col">Job</th><th scope="col">Why it matters</th><th scope="col">Status</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>Ask the sequencing facility for the original HS2 and ALE HiFi BAMs (barcodes bc2149 and bc2148, run 260610_26_B328-Cell2), with kinetics if kept</td><td>Goals 2 and 3 depend on this</td><td><span class="pill open">Blocking</span></td></tr>
+<tr><td>2</td><td>If those BAMs are gone, re-sequence HS2 and ALE with BAM delivery, ideally with HS19 in the same batch</td><td>The only other route to a direct comparison</td><td><span class="pill pending">Fallback</span></td></tr>
+<tr><td>3</td><td>Install pb-CpG-tools (and modkit for 6mA), then align all strains to the HS2 reference and call them with identical versions and settings</td><td>Avoids mistaking software differences for biology</td><td><span class="pill pending">Waiting on 1</span></td></tr>
+<tr><td>4</td><td>Plan at least three independent cultures per strain, grown and harvested the same way</td><td>Needed before calling any differentially methylated region</td><td><span class="pill pending">To plan</span></td></tr>
+<tr><td>5</td><td>Check HS19 variants with the new HiFi reads, starting with g8574 (R562Q), g3355 (P1044L) and the two heterozygous deletions (27.5 kb and 37 kb) on the <a href="hmf_hs19_validation.html">validation page</a></td><td>They rested on short reads only; long reads can now test them</td><td><span class="pill confirmed">Can start now</span></td></tr>
+<tr><td>6</td><td>Relate HS19 methylation to the HS19 RNA-seq received in November</td><td>Tests whether 5mC-poor, 6mA-rich gene starts mark active genes; one RNA library, so exploratory</td><td><span class="pill confirmed">Can start now</span></td></tr>
+<tr><td>7</td><td>Annotate the AT-rich contigs, and profile methylation in repeats</td><td>Confirms the internal reference and tests for transposon silencing</td><td><span class="pill confirmed">Can start now</span></td></tr>
+<tr><td>8</td><td>Confirm a few loci at the bench (bisulfite or EM-seq for 5mC, an antibody or enzyme assay for 6mA)</td><td>Independent support for the calls</td><td><span class="pill pending">To plan</span></td></tr>
+<tr><td>9</td><td>Download HS19_DNA_filtered_2.fastq.gz, and keep a second copy of the 120.8 GB HiFi archive</td><td>The filtered read pair is incomplete, and the raw archive exists in one place</td><td><span class="pill pending">Housekeeping</span></td></tr>
+</tbody></table></div>
+</section>
+
+<section id="methods">
+<div class="section-head"><span class="section-num">07</span><h2>Data and methods</h2></div>
+<ul>
+<li><b>Sequencing and calls:</b> PacBio Revio. Base modifications were called on the instrument with jasmine 26.1.3. Macrogen aligned the reads to the HS19 assembly with pbmm2 and summarised each site with MethBat 1.1.0 (order HN00293012).</li>
+<li><b>Assembly and genes:</b> hifiasm 0.25.0 and Pilon 1.22, 227 contigs, 52.97 Mb, N50 489 kb. Funannotate predicted 11,579 protein-coding genes. BUSCO: 87.1% complete.</li>
+<li><b>This analysis:</b> per-site tables processed with NumPy and pandas; assemblies aligned with minimap2 (asm5, mapping quality 20 or more); figures drawn with Matplotlib.</li>
+<li><b>Contig groups:</b> nuclear, GC 58% or more (161 contigs, 51.0 Mb); AT-rich, GC below 45% (41 contigs, 1.15 Mb). The remaining 25 contigs (0.81 Mb) are left out.</li>
+<li><b>Consistency check:</b> we read the methylation tags of 2,766 raw HiFi reads directly from the BAM. 72.7% of their CpGs were called methylated, matching the 72.5% read-weighted value from the site tables. This checks the summary step, not the caller itself.</li>
+</ul>
+</section>
+
+<footer>Generated 2026-12-24. Exploratory analysis of one HS19 library; not peer reviewed.</footer>
+
+</main>
+</body>
+</html>
