@@ -187,6 +187,7 @@ footer { margin-top: 3.5rem; padding-top: 1.4rem; border-top: 1px solid var(--li
     <li><a href="#fivehmc">5hmC: no evidence above background</a></li>
     <li><a href="#enzymes">Enzymes that could write these marks</a></li>
     <li><a href="#smallrna">Small-RNA genes: Argonaute and Dicer</a></li>
+    <li><a href="#activity">Methylation and gene activity</a></li>
     <li><a href="#compare">Why HS2 and ALE cannot be compared yet</a></li>
     <li><a href="#limits">Limits of this analysis</a></li>
     <li><a href="#jobs">Leftover jobs</a></li>
@@ -230,7 +231,7 @@ footer { margin-top: 3.5rem; padding-top: 1.4rem; border-top: 1px solid var(--li
   <img src="assets/hs19_6mA.png" width="1800" height="690" style="height:auto" alt="Left: share of ApT sites with high 6mA peaks at gene starts. Right: 97 percent of high-confidence sites are ApT, against 17 percent of random sites; 88 percent of high-confidence ApT sites are near gene starts, against 23 percent of all ApT sites." loading="lazy">
   <figcaption><b>Figure 3.</b> <b>A</b>, share of ApT sites with 6mA in at least half of the reads, around gene starts (50 bp bins). The start codon is left out because ATG itself contains ApT. <b>B</b>, grey bars show 200,000 random reported A sites (left pair) and all reported ApT sites (right pair).</figcaption>
 </figure>
-<p>The same arrangement, 6mA at ApT around transcription start sites, was described in the green alga <i>Chlamydomonas</i>, where it appears to mark active genes (<a href="https://doi.org/10.1016/j.cell.2015.04.010">Fu et al. 2015, <i>Cell</i> 161:879&ndash;892</a>; found through PubMed). That makes a real biological signal the most likely explanation. Whether it marks active genes in HS19 has not been tested.</p>
+<p>The same arrangement, 6mA at ApT around transcription start sites, was described in the green alga <i>Chlamydomonas</i>, where it appears to mark active genes (<a href="https://doi.org/10.1016/j.cell.2015.04.010">Fu et al. 2015, <i>Cell</i> 161:879&ndash;892</a>; found through PubMed). That makes a real biological signal the most likely explanation. In HS19, genes with more 6mA at their starts also tend to be more active (<a href="#activity">section 06</a>).</p>
 </section>
 
 <section id="fivehmc">
@@ -273,8 +274,23 @@ footer { margin-top: 3.5rem; padding-top: 1.4rem; border-top: 1px solid var(--li
 <div class="callout"><div class="label">Genes found, activity not tested</div><p>These genes suggest that HS19 could make and use small RNAs. They do not show that it does, or that small RNAs guide its DNA methylation as they do in land plants. Testing that would need small-RNA sequencing, which we do not have.</p></div>
 </section>
 
+<section id="activity">
+<div class="section-head"><span class="section-num">06</span><h2>Methylation and gene activity</h2></div>
+<p>We compared the methylation of 11,480 nuclear genes with their expression in the HS19 RNA-seq library. <b>Genes with more 6mA at their starts tend to be more active.</b> Expression is given in TPM (transcripts per million), which adjusts read counts for gene length and sequencing depth.</p>
+<figure class="fig">
+  <img src="assets/hs19_expression.png" width="1800" height="690" style="height:auto" alt="Left: median expression rises from 19 TPM in genes with no high-confidence 6mA site near the start to 51 TPM in genes with six or more. Right: the 6mA peak at gene starts reaches about 12.5% in the most active fifth of genes and about 3% in the least active fifth." loading="lazy">
+  <figcaption><b>Figure 5.</b> <b>A</b>, expression of genes grouped by their number of high-confidence 6mA sites. Dots are medians; bars cover the middle half of genes. <b>B</b>, 6mA around gene starts in the most active, middle and least active fifths of genes (50 bp bins). The start codon is excluded in both panels.</figcaption>
+</figure>
+<ul>
+<li><b>6mA:</b> the link is modest but consistent (Spearman correlation +0.22). It stays at +0.17 after accounting for gene length, GC content, number of exons, number of measurable sites and 5mC.</li>
+<li><b>5mC:</b> genes with less 5mC at their starts are slightly more active (&minus;0.15). Most of this link disappears once 6mA and the same gene features are accounted for (&minus;0.05).</li>
+<li><b>Both together:</b> the 1,073 genes with the lowest fifth of start 5mC and at least three high-confidence 6mA sites have a median of 55.7 TPM, against 23.6 for all other genes.</li>
+</ul>
+<div class="callout"><div class="label">A link, not a cause</div><p>This does not show that 6mA switches genes on; active genes may simply gain more 6mA. It rests on one DNA library and one RNA library, and we have not confirmed that both came from the same culture. The spread is wide: many genes without 6mA are active. About 25% of RNA read pairs aligned too poorly to use, and the reason is not yet known.</p></div>
+</section>
+
 <section id="compare">
-<div class="section-head"><span class="section-num">06</span><h2>Why HS2 and ALE cannot be compared yet</h2></div>
+<div class="section-head"><span class="section-num">07</span><h2>Why HS2 and ALE cannot be compared yet</h2></div>
 <p>PacBio stores methylation in the original BAM files. Our HS2 and ALE reads were exported to FASTQ, which keeps only bases and quality scores, so the signal cannot be recovered from them. An October check of more than 70 alignments and a new search of the D: drive on 24 December found no original HiFi BAM for either strain.</p>
 <p>The rest of the comparison is ready. The HS19 assembly aligns to HS2 at 99.93% identity and to ALE at 99.80%, so nearly every CpG can be compared at the same position:</p>
 <div class="table-wrap"><table>
@@ -287,7 +303,7 @@ footer { margin-top: 3.5rem; padding-top: 1.4rem; border-top: 1px solid var(--li
 </section>
 
 <section id="limits">
-<div class="section-head"><span class="section-num">07</span><h2>Limits of this analysis</h2></div>
+<div class="section-head"><span class="section-num">08</span><h2>Limits of this analysis</h2></div>
 <ul>
 <li><b>One library.</b> Without replicates, no difference between strains could be separated from culture-to-culture variation.</li>
 <li><b>One caller.</b> All calls come from PacBio&rsquo;s jasmine model. No bisulfite, EM-seq or 6mA-specific experiment has confirmed them in this species.</li>
@@ -298,7 +314,7 @@ footer { margin-top: 3.5rem; padding-top: 1.4rem; border-top: 1px solid var(--li
 </section>
 
 <section id="jobs">
-<div class="section-head"><span class="section-num">08</span><h2>Leftover jobs</h2></div>
+<div class="section-head"><span class="section-num">09</span><h2>Leftover jobs</h2></div>
 <div class="table-wrap"><table>
 <thead><tr><th scope="col">Priority</th><th scope="col">Job</th><th scope="col">Why it matters</th><th scope="col">Status</th></tr></thead>
 <tbody>
@@ -307,7 +323,7 @@ footer { margin-top: 3.5rem; padding-top: 1.4rem; border-top: 1px solid var(--li
 <tr><td>3</td><td>Install pb-CpG-tools (and modkit for 6mA), then align all strains to the HS2 reference and call them with identical versions and settings</td><td>Avoids mistaking software differences for biology</td><td><span class="pill pending">Waiting on 1</span></td></tr>
 <tr><td>4</td><td>Plan at least three independent cultures per strain, grown and harvested the same way</td><td>Needed before calling any differentially methylated region</td><td><span class="pill pending">To plan</span></td></tr>
 <tr><td>5</td><td>Check HS19 variants with the new HiFi reads, starting with g8574 (R562Q), g3355 (P1044L) and the two heterozygous deletions (27.5 kb and 37 kb) on the <a href="hmf_hs19_validation.html">validation page</a></td><td>They rested on short reads only; long reads can now test them</td><td><span class="pill confirmed">Can start now</span></td></tr>
-<tr><td>6</td><td>Relate HS19 methylation to the HS19 RNA-seq received in November</td><td>Tests whether 5mC-poor, 6mA-rich gene starts mark active genes; one RNA library, so exploratory</td><td><span class="pill confirmed">Can start now</span></td></tr>
+<tr><td>6</td><td>Repeat the comparison of methylation and expression with replicate DNA and RNA from the same cultures</td><td>The first pass (<a href="#activity">section 06</a>) used one library of each</td><td><span class="pill pending">First pass done</span></td></tr>
 <tr><td>7</td><td>Annotate the AT-rich contigs, and profile methylation in repeats</td><td>Confirms the internal reference and tests for transposon silencing</td><td><span class="pill confirmed">Can start now</span></td></tr>
 <tr><td>8</td><td>Confirm a few loci at the bench (bisulfite or EM-seq for 5mC, an antibody or enzyme assay for 6mA)</td><td>Independent support for the calls</td><td><span class="pill pending">To plan</span></td></tr>
 <tr><td>9</td><td>Download HS19_DNA_filtered_2.fastq.gz, and keep a second copy of the 120.8 GB HiFi archive</td><td>The filtered read pair is incomplete, and the raw archive exists in one place</td><td><span class="pill pending">Housekeeping</span></td></tr>
@@ -315,7 +331,7 @@ footer { margin-top: 3.5rem; padding-top: 1.4rem; border-top: 1px solid var(--li
 </section>
 
 <section id="methods">
-<div class="section-head"><span class="section-num">09</span><h2>Methods: from sample to methylation calls</h2></div>
+<div class="section-head"><span class="section-num">10</span><h2>Methods: from sample to methylation calls</h2></div>
 <p>PacBio sequencing reads methylation directly, without bisulfite or other chemical conversion. A polymerase copies each DNA molecule, and a methylated base slightly changes how long it pauses and how long each light pulse lasts. Software turns those timing changes into a methylation probability for each base. Copying DNA by PCR erases the marks, so this only works on native DNA.</p>
 <div class="table-wrap"><table>
 <thead><tr><th scope="col">Step</th><th scope="col">What was done</th><th scope="col">Source</th></tr></thead>
@@ -337,6 +353,7 @@ footer { margin-top: 3.5rem; padding-top: 1.4rem; border-top: 1px solid var(--li
 <li><b>Contig groups:</b> nuclear, GC 58% or more (161 contigs, 51.0 Mb); AT-rich, GC below 45% (41 contigs, 1.15 Mb). The remaining 25 contigs (0.81 Mb) are left out.</li>
 <li><b>Enzyme search:</b> genes were found by protein domain in the HS19 annotation. Reference proteins came from UniProt, were aligned with MAFFT, and the tree was built with IQ-TREE 3 (1,000 ultrafast bootstraps). HS2 and ALE were searched with miniprot; LOCUS_000316 falls in a gap in the HS2 assembly but is present in an HS2 raw read.</li>
 <li><b>Small-RNA genes:</b> found by protein domain in the HS19 annotation, with cutting-site residues checked in the protein sequences. HS2 and ALE were searched with miniprot; both genes align over at least 99% of their length with no frameshift or stop codon.</li>
+<li><b>Expression comparison:</b> 18.8 million RNA-seq read pairs were aligned to the HS19 assembly with STAR; 69.7% aligned to a single place. Reads were counted per gene on the correct strand and converted to TPM using coding length. Genes needed at least 10 CpG and 10 ApT sites near the start. Adjusted values are partial rank correlations.</li>
 <li><b>Consistency check:</b> we read the methylation tags of 2,766 raw HiFi reads directly from the BAM. 72.7% of their CpGs were called methylated, matching the 72.5% read-weighted value from the site tables. This checks the summary step, not the caller itself.</li>
 </ul>
 </section>
