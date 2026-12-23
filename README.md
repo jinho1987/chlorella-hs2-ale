@@ -29,6 +29,7 @@ site; open `index.html` directly if you have the files.
 | `hmf_hs19_validation.html` | HMF and HS19 validation: Sanger targets and qPCR panels |
 | `g8767_analysis.html` | g8767 re-analysis: CDS, protein family and the L82P substitution |
 | `hs19_epigenome.html` | HS19 epigenome: first direct 5mC, 5hmC and 6mA profile |
+| `hs19_epigenome_ko.html` | Korean version of the HS19 epigenome page (한국어) |
 | `methylation_hints.html` | methylation signals, and what the data cannot say |
 | `followup_studies.html` | planned epigenetics and HS19 validation work |
 

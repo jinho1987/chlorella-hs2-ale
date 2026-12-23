@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>HS19 epigenome: first direct methylation profile</title>
 <meta name="description" content="Direct 5mC, 5hmC and 6mA profile of Chlorella sp. HS19 from PacBio HiFi reads, and what is still needed to compare it with HS2 and ALE.">
+<link rel="alternate" hreflang="en" href="hs19_epigenome.html">
+<link rel="alternate" hreflang="ko" href="hs19_epigenome_ko.html">
 <style>
 :root {
   --paper: #F6F7F3; --paper-raised: #FFFFFF; --ink: #16211D; --ink-soft: #4B5A50; --ink-faint: #7C8A80;
@@ -128,6 +130,9 @@ footer { margin-top: 3.5rem; padding-top: 1.4rem; border-top: 1px solid var(--li
 .fig { margin: 1.6rem 0; } .fig img { width: 100%; border: 1px solid var(--line); border-radius: 3px; background: #fff; }
 .fig figcaption { font-family: var(--sans); font-size: 0.8rem; color: var(--ink-soft); margin-top: 0.5rem; }
 .fig figcaption b { color: var(--ink); }
+.lang { display: flex; gap: 0.4rem; margin-top: 1rem; font-family: var(--sans); }
+.lang a { text-decoration: none; color: var(--ink-soft); border: 1px solid var(--line-strong); padding: 0.2rem 0.8rem; border-radius: 999px; font-size: 0.8rem; }
+.lang a[aria-current="true"] { background: var(--accent); border-color: var(--accent); color: var(--paper); }
 </style>
 </head>
 <body>
@@ -144,6 +149,7 @@ footer { margin-top: 3.5rem; padding-top: 1.4rem; border-top: 1px solid var(--li
     <span><strong>Data:</strong> 31.9 Gb HiFi, 3.15 million reads, about 514&times; depth</span>
     <span><strong>Status:</strong> goal 1 first pass done; goals 2 and 3 blocked</span>
   </div>
+  <div class="lang" role="group" aria-label="Language"><a href="hs19_epigenome.html" hreflang="en" aria-current="true">English</a><a href="hs19_epigenome_ko.html" lang="ko" hreflang="ko">한국어</a></div>
 </header>
 
 <section id="goals">
@@ -203,7 +209,7 @@ footer { margin-top: 3.5rem; padding-top: 1.4rem; border-top: 1px solid var(--li
 <li><b>Position:</b> comparing only ApT sites with each other, 88% of the high-confidence ones lie within 500 bp of a gene start, against 23% of all ApT sites. An ApT near a gene start is about 23 times more likely to carry the mark (3.3% against 0.14%).</li>
 </ul>
 <figure class="fig">
-  <img src="assets/hs19_6mA.png" width="1800" height="690" style="height:auto" alt="Left: share of adenine sites with high 6mA peaks at gene starts. Right: 97 percent of high-confidence sites are ApT, against 17 percent of random sites; 88 percent of high-confidence ApT sites are near gene starts, against 23 percent of all ApT sites." loading="lazy">
+  <img src="assets/hs19_6mA.png" width="1800" height="690" style="height:auto" alt="Left: share of ApT sites with high 6mA peaks at gene starts. Right: 97 percent of high-confidence sites are ApT, against 17 percent of random sites; 88 percent of high-confidence ApT sites are near gene starts, against 23 percent of all ApT sites." loading="lazy">
   <figcaption><b>Figure 3.</b> <b>A</b>, share of ApT sites with 6mA in at least half of the reads, around gene starts (50 bp bins). The start codon is left out because ATG itself contains ApT. <b>B</b>, grey bars show 200,000 random reported A sites (left pair) and all reported ApT sites (right pair).</figcaption>
 </figure>
 <p>The same arrangement, 6mA at ApT around transcription start sites, was described in the green alga <i>Chlamydomonas</i>, where it appears to mark active genes (<a href="https://doi.org/10.1016/j.cell.2015.04.010">Fu et al. 2015, <i>Cell</i> 161:879&ndash;892</a>; found through PubMed). That makes a real biological signal the most likely explanation. Whether it marks active genes in HS19 has not been tested.</p>
