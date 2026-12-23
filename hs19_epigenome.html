@@ -278,15 +278,15 @@ footer { margin-top: 3.5rem; padding-top: 1.4rem; border-top: 1px solid var(--li
 <div class="section-head"><span class="section-num">06</span><h2>Methylation and gene activity</h2></div>
 <p>We compared the methylation of 11,480 nuclear genes with their expression in the HS19 RNA-seq library. <b>Genes with more 6mA at their starts tend to be more active.</b> Expression is given in TPM (transcripts per million), which adjusts read counts for gene length and sequencing depth.</p>
 <figure class="fig">
-  <img src="assets/hs19_expression.png" width="1800" height="690" style="height:auto" alt="Left: median expression rises from 19 TPM in genes with no high-confidence 6mA site near the start to 51 TPM in genes with six or more. Right: the 6mA peak at gene starts reaches about 12.5% in the most active fifth of genes and about 3% in the least active fifth." loading="lazy">
+  <img src="assets/hs19_expression.png" width="1800" height="690" style="height:auto" alt="Left: median expression rises from 19 TPM in genes with no high-confidence 6mA site near the start to 52 TPM in genes with six or more. Right: the 6mA peak at gene starts reaches about 12.5% in the most active fifth of genes and about 3% in the least active fifth." loading="lazy">
   <figcaption><b>Figure 5.</b> <b>A</b>, expression of genes grouped by their number of high-confidence 6mA sites. Dots are medians; bars cover the middle half of genes. <b>B</b>, 6mA around gene starts in the most active, middle and least active fifths of genes (50 bp bins). The start codon is excluded in both panels.</figcaption>
 </figure>
 <ul>
 <li><b>6mA:</b> the link is modest but consistent (Spearman correlation +0.22). It stays at +0.17 after accounting for gene length, GC content, number of exons, number of measurable sites and 5mC.</li>
 <li><b>5mC:</b> genes with less 5mC at their starts are slightly more active (&minus;0.15). Most of this link disappears once 6mA and the same gene features are accounted for (&minus;0.05).</li>
-<li><b>Both together:</b> the 1,073 genes with the lowest fifth of start 5mC and at least three high-confidence 6mA sites have a median of 55.7 TPM, against 23.6 for all other genes.</li>
+<li><b>Both together:</b> the 1,073 genes with the lowest fifth of start 5mC and at least three high-confidence 6mA sites have a median of 56.0 TPM, against 23.8 for all other genes.</li>
 </ul>
-<div class="callout"><div class="label">A link, not a cause</div><p>This does not show that 6mA switches genes on; active genes may simply gain more 6mA. It rests on one DNA library and one RNA library, and we have not confirmed that both came from the same culture. The spread is wide: many genes without 6mA are active. About 25% of RNA read pairs aligned too poorly to use, and the reason is not yet known.</p></div>
+<div class="callout"><div class="label">A link, not a cause</div><p>This does not show that 6mA switches genes on; active genes may simply gain more 6mA. It rests on one DNA library and one RNA library, and we have not confirmed that both came from the same culture. The spread is wide: many genes without 6mA are active. About 13% of the trimmed RNA read pairs could not be aligned. In a sample, about half of these were HS19&rsquo;s own ribosomal RNA, and we saw no sign of contamination.</p></div>
 </section>
 
 <section id="compare">
@@ -353,7 +353,7 @@ footer { margin-top: 3.5rem; padding-top: 1.4rem; border-top: 1px solid var(--li
 <li><b>Contig groups:</b> nuclear, GC 58% or more (161 contigs, 51.0 Mb); AT-rich, GC below 45% (41 contigs, 1.15 Mb). The remaining 25 contigs (0.81 Mb) are left out.</li>
 <li><b>Enzyme search:</b> genes were found by protein domain in the HS19 annotation. Reference proteins came from UniProt, were aligned with MAFFT, and the tree was built with IQ-TREE 3 (1,000 ultrafast bootstraps). HS2 and ALE were searched with miniprot; LOCUS_000316 falls in a gap in the HS2 assembly but is present in an HS2 raw read.</li>
 <li><b>Small-RNA genes:</b> found by protein domain in the HS19 annotation, with cutting-site residues checked in the protein sequences. HS2 and ALE were searched with miniprot; both genes align over at least 99% of their length with no frameshift or stop codon.</li>
-<li><b>Expression comparison:</b> 18.8 million RNA-seq read pairs were aligned to the HS19 assembly with STAR; 69.7% aligned to a single place. Reads were counted per gene on the correct strand and converted to TPM using coding length. Genes needed at least 10 CpG and 10 ApT sites near the start. Adjusted values are partial rank correlations.</li>
+<li><b>Expression comparison:</b> adapters and low-quality reads were removed from 18.8 million RNA-seq read pairs with fastp. The remaining 18.1 million pairs were aligned to the HS19 assembly with STAR; 85.4% aligned to a single place. Reads were counted per gene on the correct strand and converted to TPM using coding length. Genes needed at least 10 CpG and 10 ApT sites near the start. Adjusted values are partial rank correlations.</li>
 <li><b>Consistency check:</b> we read the methylation tags of 2,766 raw HiFi reads directly from the BAM. 72.7% of their CpGs were called methylated, matching the 72.5% read-weighted value from the site tables. This checks the summary step, not the caller itself.</li>
 </ul>
 </section>

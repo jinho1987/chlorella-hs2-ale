@@ -281,15 +281,15 @@ footer { margin-top: 3.5rem; padding-top: 1.4rem; border-top: 1px solid var(--li
 <div class="section-head"><span class="section-num">06</span><h2>메틸화와 유전자 활성</h2></div>
 <p>핵 유전자 11,480개의 메틸화를 HS19 RNA-seq library의 발현량과 비교했습니다. <b>시작 부위에 6mA가 많은 유전자일수록 더 활성인 경향이 있습니다.</b> 발현량은 유전자 길이와 시퀀싱 양을 보정한 TPM(transcripts per million)으로 나타냈습니다.</p>
 <figure class="fig">
-  <img src="assets/hs19_expression_ko.png" width="1800" height="690" style="height:auto" alt="왼쪽: 시작점 근처에 고신뢰 6mA 자리가 없는 유전자의 발현량 중앙값은 19 TPM이고, 6개 이상인 유전자는 51 TPM이다. 오른쪽: 유전자 시작점의 6mA 피크는 발현 상위 1/5에서 약 12.5%, 하위 1/5에서 약 3%이다." loading="lazy">
+  <img src="assets/hs19_expression_ko.png" width="1800" height="690" style="height:auto" alt="왼쪽: 시작점 근처에 고신뢰 6mA 자리가 없는 유전자의 발현량 중앙값은 19 TPM이고, 6개 이상인 유전자는 52 TPM이다. 오른쪽: 유전자 시작점의 6mA 피크는 발현 상위 1/5에서 약 12.5%, 하위 1/5에서 약 3%이다." loading="lazy">
   <figcaption><b>그림 5.</b> <b>A</b>, 고신뢰 6mA 자리 수로 나눈 유전자 그룹의 발현량. 점은 중앙값이고 막대는 가운데 절반의 유전자가 속한 범위입니다. <b>B</b>, 발현 상위, 중간, 하위 1/5 유전자의 시작점 주변 6mA(50 bp 구간). 두 그림 모두 개시 코돈은 제외했습니다.</figcaption>
 </figure>
 <ul>
 <li><b>6mA:</b> 상관은 크지 않지만 일관됩니다(Spearman 상관계수 +0.22). 유전자 길이, GC 함량, 엑손 수, 측정 가능한 자리 수와 5mC를 보정해도 +0.17입니다.</li>
 <li><b>5mC:</b> 시작 부위의 5mC가 낮은 유전자가 조금 더 활성입니다(&minus;0.15). 6mA와 위의 유전자 특성을 보정하면 이 상관은 대부분 사라집니다(&minus;0.05).</li>
-<li><b>두 표지를 함께 볼 때:</b> 시작 부위 5mC가 하위 1/5이고 고신뢰 6mA 자리가 3개 이상인 유전자 1,073개의 중앙값은 55.7 TPM이며, 나머지 유전자는 23.6 TPM입니다.</li>
+<li><b>두 표지를 함께 볼 때:</b> 시작 부위 5mC가 하위 1/5이고 고신뢰 6mA 자리가 3개 이상인 유전자 1,073개의 중앙값은 56.0 TPM이며, 나머지 유전자는 23.8 TPM입니다.</li>
 </ul>
-<div class="callout"><div class="label">상관관계이며 인과관계가 아닙니다</div><p>이 결과는 6mA가 유전자를 켠다는 증거가 아닙니다. 활성 유전자에 6mA가 더 많이 생기는 것일 수도 있습니다. DNA library 1개와 RNA library 1개에 근거하며, 두 library가 같은 배양에서 나왔는지는 확인하지 못했습니다. 유전자 간 편차도 커서 6mA가 없어도 활성인 유전자가 많습니다. RNA read 쌍의 약 25%는 정렬 품질이 낮아 사용하지 못했으며, 그 이유는 아직 모릅니다.</p></div>
+<div class="callout"><div class="label">상관관계이며 인과관계가 아닙니다</div><p>이 결과는 6mA가 유전자를 켠다는 증거가 아닙니다. 활성 유전자에 6mA가 더 많이 생기는 것일 수도 있습니다. DNA library 1개와 RNA library 1개에 근거하며, 두 library가 같은 배양에서 나왔는지는 확인하지 못했습니다. 유전자 간 편차도 커서 6mA가 없어도 활성인 유전자가 많습니다. Trimming 후에도 RNA read 쌍의 약 13%는 정렬되지 않았습니다. 일부를 표본으로 확인한 결과 이 중 약 절반은 HS19 자체의 ribosomal RNA였으며, 오염의 징후는 없었습니다.</p></div>
 </section>
 
 <section id="compare">
@@ -356,7 +356,7 @@ footer { margin-top: 3.5rem; padding-top: 1.4rem; border-top: 1px solid var(--li
 <li><b>Contig 구분:</b> 핵 contig는 GC 58% 이상(161개, 51.0 Mb), AT-rich contig는 GC 45% 미만(41개, 1.15 Mb)입니다. 나머지 25개(0.81 Mb)는 제외했습니다.</li>
 <li><b>효소 검색:</b> HS19 annotation에서 단백질 도메인으로 유전자를 찾았습니다. 참조 단백질은 UniProt에서 가져와 MAFFT로 정렬하고, IQ-TREE 3으로 계통수를 만들었습니다(ultrafast bootstrap 1,000회). HS2와 ALE는 miniprot으로 검색했습니다. LOCUS_000316은 HS2 assembly의 빈 구간에 있지만 HS2 raw read에서 확인됩니다.</li>
 <li><b>Small RNA 유전자:</b> HS19 annotation에서 단백질 도메인으로 찾고, 단백질 서열에서 절단 부위의 잔기를 확인했습니다. HS2와 ALE는 miniprot으로 검색했으며, 두 유전자 모두 길이의 99% 이상이 frameshift나 종결 코돈 없이 정렬되었습니다.</li>
-<li><b>발현 비교:</b> RNA-seq read 쌍 1,880만 개를 STAR로 HS19 assembly에 정렬했으며, 69.7%가 한 곳에만 정렬되었습니다. 전사 방향에 맞는 read를 유전자별로 세고 코딩 서열 길이로 TPM을 계산했습니다. 시작점 근처에 CpG와 ApT 자리가 각각 10개 이상인 유전자만 사용했습니다. 보정값은 순위 기반 편상관계수입니다.</li>
+<li><b>발현 비교:</b> RNA-seq read 쌍 1,880만 개에서 fastp로 adapter와 품질이 낮은 read를 제거했습니다. 남은 1,810만 쌍을 STAR로 HS19 assembly에 정렬했으며, 85.4%가 한 곳에만 정렬되었습니다. 전사 방향에 맞는 read를 유전자별로 세고 코딩 서열 길이로 TPM을 계산했습니다. 시작점 근처에 CpG와 ApT 자리가 각각 10개 이상인 유전자만 사용했습니다. 보정값은 순위 기반 편상관계수입니다.</li>
 <li><b>일관성 확인:</b> 원본 HiFi read 2,766개의 메틸화 tag를 BAM에서 직접 읽었습니다. 이 read들의 CpG 중 72.7%가 메틸화로 판정되어, 자리별 표에서 구한 read 가중 평균 72.5%와 일치했습니다. 이는 집계 과정을 확인한 것이며, 판정 프로그램 자체를 검증한 것은 아닙니다.</li>
 </ul>
 </section>
