@@ -166,6 +166,22 @@ footer { margin-top: 3.5rem; padding-top: 1.4rem; border-top: 1px solid var(--li
 </tbody></table></div>
 </section>
 
+<section id="terms">
+<div class="section-head"><h2>주요 용어</h2></div>
+<p>DNA 염기에는 서열 자체를 바꾸지 않으면서 유전자의 작동에 영향을 줄 수 있는 작은 화학적 표지가 붙을 수 있습니다. 이 페이지에서는 그중 5mC, 5hmC, 6mA 세 가지를 측정했습니다.</p>
+<div class="table-wrap"><table>
+<thead><tr><th scope="col">용어</th><th scope="col">의미</th><th scope="col">이 페이지에서는</th></tr></thead>
+<tbody>
+<tr><th scope="row">CpG</th><td>같은 DNA 가닥에서 C 바로 뒤에 G가 오는 자리입니다(&ldquo;p&rdquo;는 두 염기를 잇는 인산). 반대쪽 가닥도 CG로 읽히므로 같은 위치에서 양쪽 가닥이 모두 메틸화될 수 있습니다.</td><td>5mC와 5hmC를 측정한 자리</td></tr>
+<tr><th scope="row">5mC</th><td>5-메틸시토신(5-methylcytosine). C의 5번 탄소에 메틸기가 붙은 것으로, 식물과 동물에서 가장 잘 알려진 DNA 표지입니다. 유전자 시작 부위에서는 흔히 유전자 억제와 관련되지만, 활성 유전자의 내부에도 흔합니다.</td><td>핵 유전체 전반에서 높고 유전자 시작 부위에서 낮음</td></tr>
+<tr><th scope="row">5hmC</th><td>5-하이드록시메틸시토신(5-hydroxymethylcytosine). 5mC에 산소가 더해져 하이드록시메틸기가 된 것입니다. 포유류에서 가장 많이 연구되었으며, 5mC가 제거되는 과정의 중간 단계일 수 있습니다.</td><td>배경 수준을 넘는 근거 없음</td></tr>
+<tr><th scope="row">6mA</th><td>N<sup>6</sup>-메틸아데닌(N<sup>6</sup>-methyladenine). A의 6번 위치 질소에 메틸기가 붙은 것입니다. 세균에는 흔하고 식물과 동물에서는 대체로 드물지만, 일부 녹조류에서는 활성 유전자의 시작 부위 근처에 나타납니다.</td><td>드물지만 유전자 시작 부위에 집중</td></tr>
+<tr><th scope="row">ApT</th><td>같은 가닥에서 A 바로 뒤에 T가 오는 자리입니다. CpG처럼 반대쪽 가닥에서도 똑같이 읽힙니다.</td><td>고신뢰 6mA 자리의 거의 전부가 위치한 곳</td></tr>
+<tr><th scope="row">메틸화 수준</th><td>한 자리를 덮는 read 중 해당 표지를 가진 read의 비율입니다. 예를 들어 73%는 그 자리에서 read 100개 중 약 73개가 메틸화되어 있다는 뜻입니다.</td><td>5mC와 5hmC의 모든 비율에 사용</td></tr>
+<tr><th scope="row">BAM과 FASTQ</th><td>시퀀싱 read를 저장하는 두 가지 파일 형식입니다. PacBio의 원본 BAM에는 메틸화 신호를 저장할 수 있지만, 보유 중인 FASTQ에는 염기와 품질 점수만 남아 있습니다.</td><td>HS2와 ALE를 아직 분석할 수 없는 이유</td></tr>
+</tbody></table></div>
+</section>
+
 <nav class="toc" aria-label="목차">
   <div class="label">목차</div>
   <ol>
@@ -175,7 +191,7 @@ footer { margin-top: 3.5rem; padding-top: 1.4rem; border-top: 1px solid var(--li
     <li><a href="#compare">HS2, ALE와 아직 비교할 수 없는 이유</a></li>
     <li><a href="#limits">이 분석의 한계</a></li>
     <li><a href="#jobs">남은 작업</a></li>
-    <li><a href="#methods">데이터와 방법</a></li>
+    <li><a href="#methods">방법: 시료에서 메틸화 판정까지</a></li>
   </ol>
 </nav>
 
@@ -265,11 +281,25 @@ footer { margin-top: 3.5rem; padding-top: 1.4rem; border-top: 1px solid var(--li
 </section>
 
 <section id="methods">
-<div class="section-head"><span class="section-num">07</span><h2>데이터와 방법</h2></div>
+<div class="section-head"><span class="section-num">07</span><h2>방법: 시료에서 메틸화 판정까지</h2></div>
+<p>PacBio 시퀀싱은 bisulfite 같은 화학적 변환 없이 메틸화를 직접 읽습니다. 중합효소가 DNA 분자를 복제할 때 메틸화된 염기에서는 멈추는 시간과 빛 신호의 지속 시간이 조금 달라집니다. 분석 프로그램은 이 시간 변화를 염기별 메틸화 확률로 바꿉니다. PCR로 DNA를 증폭하면 표지가 사라지므로, 이 방법은 증폭하지 않은 원래의 DNA에서만 가능합니다.</p>
+<div class="table-wrap"><table>
+<thead><tr><th scope="col">단계</th><th scope="col">수행 내용</th><th scope="col">출처</th></tr></thead>
+<tbody>
+<tr><th scope="row">1. 배양과 수확</th><td>HS19 세포. 배지, 광 조건, 온도, NaOCl 처리, 생장 단계, 수확일은 보유한 파일에 기록되어 있지 않습니다.</td><td><span class="pill open">작성 필요</span></td></tr>
+<tr><th scope="row">2. DNA 추출</th><td>Genomic DNA. 추출 방법, 양, 품질 확인 결과는 보유한 파일에 기록되어 있지 않습니다.</td><td><span class="pill open">작성 필요</span></td></tr>
+<tr><th scope="row">3. Library 제작</th><td>마크로젠이 PacBio HiFi library를 제작했습니다. 이중가닥 DNA 조각의 양 끝에 hairpin adapter를 붙여 원형 구조(SMRTbell)로 만들고, barcode로 시료를 구분합니다. DNA 절단과 크기 선별 조건은 명시되어 있지 않습니다. Assembly 보정을 위해 Illumina library(TruSeq Nano DNA, 350)도 따로 제작했습니다.</td><td>마크로젠 보고서, BAM header</td></tr>
+<tr><th scope="row">4. 시퀀싱</th><td>PacBio Revio, 25M SMRT Cell 1개, 30시간 기록, 2026년 12월 3일. 중합효소가 원형 분자를 여러 번(평균 15회) 도는 동안 장비가 염기와 시간 정보를 함께 기록합니다.</td><td>BAM header, 마크로젠 보고서</td></tr>
+<tr><th scope="row">5. HiFi read 생성</th><td>반복해서 읽은 결과를 합쳐 분자마다 정확한 read 하나를 만들고(ccs 26.1.0), barcode로 시료를 구분했습니다(lima 26.1.1). 결과: read 3,149,061개, 31.9 Gb, 평균 길이 10.1 kb, 평균 품질 Q35.</td><td>BAM header, 마크로젠 보고서</td></tr>
+<tr><th scope="row">6. Read별 메틸화 판정</th><td>jasmine 26.1.3이 시간 신호를 이용해 대상 염기마다 변형 확률을 계산했습니다. 5mC와 5hmC는 CpG에서, 6mA는 A에서 판정합니다. 이 확률은 read와 함께 BAM 파일에 저장됩니다.</td><td>BAM header</td></tr>
+<tr><th scope="row">7. 기준 유전체 제작</th><td>같은 HiFi read를 hifiasm 0.25.0으로 조립하고, Illumina read와 Pilon 1.22로 보정했습니다. 결과: contig 227개, 52.97 Mb, N50 489 kb. Funannotate 1.8.17로 단백질 코딩 유전자 11,579개를 예측했습니다. BUSCO 완전성은 87.1%입니다.</td><td>마크로젠 보고서</td></tr>
+<tr><th scope="row">8. 정렬</th><td>메틸화 확률이 포함된 HiFi read를 pbmm2 12.1로 HS19 assembly에 정렬했습니다.</td><td>마크로젠 보고서</td></tr>
+<tr><th scope="row">9. 자리별 메틸화 수준 계산</th><td>MethBat 1.1.0이 각 위치에서 메틸화된 read와 메틸화되지 않은 read를 셌습니다. 메틸화 수준은 메틸화된 read 수를 집계된 전체 read 수로 나눈 값입니다. 보고된 모든 자리에는 read가 4개 이상 있습니다. Read를 메틸화로 판정하는 확률 기준값은 명시되어 있지 않습니다.</td><td>마크로젠 보고서와 자리별 표</td></tr>
+<tr><th scope="row">10. 이 페이지의 분석</th><td>자리별 표를 바탕으로 GC 함량에 따라 contig를 나누고, 각 자리를 유전자 영역에 배정했습니다. 유전자 시작점과 끝점의 2 kb 이내에서 50 bp 구간별 평균을 구하고, 저메틸화 구간을 찾았습니다. 6mA는 read가 20개 이상이고 50% 이상 메틸화된 자리만 사용했습니다. HS2와 ALE assembly는 minimap2(asm5, mapping quality 20 이상)로 정렬했습니다. 계산에는 NumPy와 pandas를, 그림에는 Matplotlib을 사용했습니다.</td><td>자체 분석 스크립트</td></tr>
+</tbody></table></div>
+<div class="callout"><div class="label">추가가 필요한 실험 정보</div><p>메틸화는 생장 단계와 스트레스에 따라 달라질 수 있으므로 1단계와 2단계 정보는 결과 해석에 중요합니다. 이 결과를 논문에 사용하기 전에 배양 조건, NaOCl 처리, 수확 시점, DNA 추출 방법을 추가해 주세요.</p></div>
+<h3>정의와 확인</h3>
 <ul>
-<li><b>시퀀싱과 메틸화 판정:</b> PacBio Revio를 사용했습니다. 염기 변형은 장비에서 jasmine 26.1.3으로 판정했습니다. 마크로젠이 pbmm2로 read를 HS19 assembly에 정렬하고 MethBat 1.1.0으로 자리별 결과를 정리했습니다(주문번호 HN00293012).</li>
-<li><b>Assembly와 유전자:</b> hifiasm 0.25.0과 Pilon 1.22, contig 227개, 52.97 Mb, N50 489 kb. Funannotate로 단백질 코딩 유전자 11,579개를 예측했습니다. BUSCO 완전성은 87.1%입니다.</li>
-<li><b>이번 분석:</b> 자리별 표는 NumPy와 pandas로 처리했고, assembly는 minimap2(asm5, mapping quality 20 이상)로 정렬했으며, 그림은 Matplotlib으로 그렸습니다.</li>
 <li><b>Contig 구분:</b> 핵 contig는 GC 58% 이상(161개, 51.0 Mb), AT-rich contig는 GC 45% 미만(41개, 1.15 Mb)입니다. 나머지 25개(0.81 Mb)는 제외했습니다.</li>
 <li><b>일관성 확인:</b> 원본 HiFi read 2,766개의 메틸화 tag를 BAM에서 직접 읽었습니다. 이 read들의 CpG 중 72.7%가 메틸화로 판정되어, 자리별 표에서 구한 read 가중 평균 72.5%와 일치했습니다. 이는 집계 과정을 확인한 것이며, 판정 프로그램 자체를 검증한 것은 아닙니다.</li>
 </ul>
