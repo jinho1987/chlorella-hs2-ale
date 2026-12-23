@@ -225,11 +225,11 @@ footer { margin-top: 3.5rem; padding-top: 1.4rem; border-top: 1px solid var(--li
 <ul>
 <li><b>Sequence:</b> 97.5% are followed by T, against 17% of random reported A sites. A T before the A, or an A after the T, is almost never seen (each fewer than 1 in 1,000).</li>
 <li><b>Both strands:</b> 76% have a matching high-confidence site on the opposite strand of the same AT pair.</li>
-<li><b>Position:</b> comparing only ApT sites with each other, 88% of the high-confidence ones lie within 500 bp of a gene start, against 23% of all ApT sites. An ApT near a gene start is about 23 times more likely to carry the mark (3.3% against 0.14%).</li>
+<li><b>Position:</b> comparing only ApT positions with each other and leaving out start codons, 86% of the high-confidence ones lie within 500 bp of a gene start, against 23% of all ApT positions. An ApT near a gene start is about 20 times more likely to carry the mark (1.9% against 0.10%).</li>
 </ul>
 <figure class="fig">
-  <img src="assets/hs19_6mA.png" width="1800" height="690" style="height:auto" alt="Left: share of ApT sites with high 6mA peaks at gene starts. Right: 97 percent of high-confidence sites are ApT, against 17 percent of random sites; 88 percent of high-confidence ApT sites are near gene starts, against 23 percent of all ApT sites." loading="lazy">
-  <figcaption><b>Figure 3.</b> <b>A</b>, share of ApT sites with 6mA in at least half of the reads, around gene starts (50 bp bins). The start codon is left out because ATG itself contains ApT. <b>B</b>, grey bars show 200,000 random reported A sites (left pair) and all reported ApT sites (right pair).</figcaption>
+  <img src="assets/hs19_6mA.png" width="1800" height="690" style="height:auto" alt="Left: share of ApT sites with high 6mA peaks at gene starts. Right: 97 percent of high-confidence sites are ApT, against 17 percent of random sites; 86 percent of high-confidence ApT sites are near gene starts, against 23 percent of all ApT positions." loading="lazy">
+  <figcaption><b>Figure 3.</b> <b>A</b>, share of all ApT positions with 6mA in at least half of the reads, around gene starts (50 bp bins). <b>B</b>, grey bars show 200,000 random reported A sites (left pair) and all ApT positions (right pair). Start codons are left out of <b>A</b> and the right pair in <b>B</b>, because ATG itself contains ApT.</figcaption>
 </figure>
 <p>The same arrangement, 6mA at ApT around transcription start sites, was described in the green alga <i>Chlamydomonas</i>, where it appears to mark active genes (<a href="https://doi.org/10.1016/j.cell.2015.04.010">Fu et al. 2015, <i>Cell</i> 161:879&ndash;892</a>; found through PubMed). That makes a real biological signal the most likely explanation. In HS19, genes with more 6mA at their starts also tend to be more active (<a href="#activity">section 06</a>).</p>
 </section>
@@ -278,7 +278,7 @@ footer { margin-top: 3.5rem; padding-top: 1.4rem; border-top: 1px solid var(--li
 <div class="section-head"><span class="section-num">06</span><h2>Methylation and gene activity</h2></div>
 <p>We compared the methylation of 11,480 nuclear genes with their expression in the HS19 RNA-seq library. <b>Genes with more 6mA at their starts tend to be more active.</b> Expression is given in TPM (transcripts per million), which adjusts read counts for gene length and sequencing depth.</p>
 <figure class="fig">
-  <img src="assets/hs19_expression.png" width="1800" height="690" style="height:auto" alt="Left: median expression rises from 19 TPM in genes with no high-confidence 6mA site near the start to 52 TPM in genes with six or more. Right: the 6mA peak at gene starts reaches about 12.5% in the most active fifth of genes and about 3% in the least active fifth." loading="lazy">
+  <img src="assets/hs19_expression.png" width="1800" height="690" style="height:auto" alt="Left: median expression rises from 19 TPM in genes with no high-confidence 6mA site near the start to 52 TPM in genes with six or more. Right: the 6mA peak at gene starts reaches about 9% in the most active fifth of genes and about 2% in the least active fifth." loading="lazy">
   <figcaption><b>Figure 5.</b> <b>A</b>, expression of genes grouped by their number of high-confidence 6mA sites. Dots are medians; bars cover the middle half of genes. <b>B</b>, 6mA around gene starts in the most active, middle and least active fifths of genes (50 bp bins). The start codon is excluded in both panels.</figcaption>
 </figure>
 <ul>
@@ -354,6 +354,7 @@ footer { margin-top: 3.5rem; padding-top: 1.4rem; border-top: 1px solid var(--li
 <li><b>Enzyme search:</b> genes were found by protein domain in the HS19 annotation. Reference proteins came from UniProt, were aligned with MAFFT, and the tree was built with IQ-TREE 3 (1,000 ultrafast bootstraps). HS2 and ALE were searched with miniprot; LOCUS_000316 falls in a gap in the HS2 assembly but is present in an HS2 raw read.</li>
 <li><b>Small-RNA genes:</b> found by protein domain in the HS19 annotation, with cutting-site residues checked in the protein sequences. HS2 and ALE were searched with miniprot; both genes align over at least 99% of their length with no frameshift or stop codon.</li>
 <li><b>Expression comparison:</b> adapters and low-quality reads were removed from 18.8 million RNA-seq read pairs with fastp. The remaining 18.1 million pairs were aligned to the HS19 assembly with STAR; 85.4% aligned to a single place. Reads were counted per gene on the correct strand and converted to TPM using coding length. Genes needed at least 10 CpG and 10 ApT sites near the start. Adjusted values are partial rank correlations.</li>
+<li><b>Coverage check:</b> read depth is uneven (typically about 480&times; at ApT positions), but only 0.2% of ApT positions near gene starts have fewer than 20 reads. The 6mA enrichment at gene starts and its link to expression hold at both low and high depth. ApT rates count every ApT position in the nuclear contigs, including those missing from the delivered table, which were not called methylated.</li>
 <li><b>Consistency check:</b> we read the methylation tags of 2,766 raw HiFi reads directly from the BAM. 72.7% of their CpGs were called methylated, matching the 72.5% read-weighted value from the site tables. This checks the summary step, not the caller itself.</li>
 </ul>
 </section>

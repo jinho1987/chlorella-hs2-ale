@@ -228,11 +228,11 @@ footer { margin-top: 3.5rem; padding-top: 1.4rem; border-top: 1px solid var(--li
 <ul>
 <li><b>서열:</b> 97.5%는 바로 뒤에 T가 옵니다. 무작위로 고른 A 자리에서는 17%입니다. A 앞에 T가 오거나 T 뒤에 A가 오는 경우는 거의 없습니다(각각 1,000개 중 1개 미만).</li>
 <li><b>양쪽 가닥:</b> 76%는 같은 AT 쌍의 반대쪽 가닥에도 고신뢰 자리가 있습니다.</li>
-<li><b>위치:</b> ApT 자리끼리만 비교하면, 고신뢰 자리의 88%가 유전자 시작점에서 500 bp 이내에 있습니다. 전체 ApT 자리에서는 23%입니다. 유전자 시작점 근처의 ApT는 다른 곳의 ApT보다 6mA를 가질 확률이 약 23배 높습니다(3.3% 대 0.14%).</li>
+<li><b>위치:</b> 개시 코돈을 제외하고 ApT 자리끼리만 비교하면, 고신뢰 자리의 86%가 유전자 시작점에서 500 bp 이내에 있습니다. 전체 ApT 자리에서는 23%입니다. 유전자 시작점 근처의 ApT는 다른 곳의 ApT보다 6mA를 가질 확률이 약 20배 높습니다(1.9% 대 0.10%).</li>
 </ul>
 <figure class="fig">
-  <img src="assets/hs19_6mA_ko.png" width="1800" height="690" style="height:auto" alt="왼쪽: 6mA 수준이 높은 ApT 자리의 비율이 유전자 시작점에서 가장 높다. 오른쪽: 고신뢰 자리의 97%가 ApT이고 무작위 자리에서는 17%다. 고신뢰 ApT 자리의 88%가 유전자 시작점 근처에 있고 전체 ApT 자리에서는 23%다." loading="lazy">
-  <figcaption><b>그림 3.</b> <b>A</b>, 유전자 시작점 주변에서 read의 절반 이상이 6mA인 ApT 자리의 비율(50 bp 구간). ATG 자체에 ApT가 들어 있으므로 개시 코돈은 제외했습니다. <b>B</b>, 회색 막대는 무작위로 고른 A 자리 200,000개(왼쪽 쌍)와 전체 ApT 자리(오른쪽 쌍)입니다. 두 경우 모두 결과표에 보고된 자리만 사용했습니다.</figcaption>
+  <img src="assets/hs19_6mA_ko.png" width="1800" height="690" style="height:auto" alt="왼쪽: 6mA 수준이 높은 ApT 자리의 비율이 유전자 시작점에서 가장 높다. 오른쪽: 고신뢰 자리의 97%가 ApT이고 무작위 자리에서는 17%다. 고신뢰 ApT 자리의 86%가 유전자 시작점 근처에 있고 전체 ApT 자리에서는 23%다." loading="lazy">
+  <figcaption><b>그림 3.</b> <b>A</b>, 유전자 시작점 주변의 전체 ApT 자리 중 read의 절반 이상이 6mA인 자리의 비율(50 bp 구간). <b>B</b>, 회색 막대는 결과표에 보고된 A 자리 중 무작위로 고른 200,000개(왼쪽 쌍)와 전체 ApT 자리(오른쪽 쌍)입니다. ATG 자체에 ApT가 들어 있으므로 <b>A</b>와 <b>B</b>의 오른쪽 쌍에서는 개시 코돈을 제외했습니다.</figcaption>
 </figure>
 <p>전사 시작점 주변의 ApT에 6mA가 분포하는 같은 양상이 녹조류 <i>Chlamydomonas</i>에서 보고되었으며, 그 종에서는 활성 유전자를 표시하는 것으로 보입니다(<a href="https://doi.org/10.1016/j.cell.2015.04.010">Fu et al. 2015, <i>Cell</i> 161:879&ndash;892</a>, PubMed에서 검색). 따라서 실제 생물학적 신호일 가능성이 가장 높습니다. HS19에서도 시작 부위에 6mA가 많은 유전자가 더 활성인 경향이 있습니다(<a href="#activity">06절</a>).</p>
 </section>
@@ -281,7 +281,7 @@ footer { margin-top: 3.5rem; padding-top: 1.4rem; border-top: 1px solid var(--li
 <div class="section-head"><span class="section-num">06</span><h2>메틸화와 유전자 활성</h2></div>
 <p>핵 유전자 11,480개의 메틸화를 HS19 RNA-seq library의 발현량과 비교했습니다. <b>시작 부위에 6mA가 많은 유전자일수록 더 활성인 경향이 있습니다.</b> 발현량은 유전자 길이와 시퀀싱 양을 보정한 TPM(transcripts per million)으로 나타냈습니다.</p>
 <figure class="fig">
-  <img src="assets/hs19_expression_ko.png" width="1800" height="690" style="height:auto" alt="왼쪽: 시작점 근처에 고신뢰 6mA 자리가 없는 유전자의 발현량 중앙값은 19 TPM이고, 6개 이상인 유전자는 52 TPM이다. 오른쪽: 유전자 시작점의 6mA 피크는 발현 상위 1/5에서 약 12.5%, 하위 1/5에서 약 3%이다." loading="lazy">
+  <img src="assets/hs19_expression_ko.png" width="1800" height="690" style="height:auto" alt="왼쪽: 시작점 근처에 고신뢰 6mA 자리가 없는 유전자의 발현량 중앙값은 19 TPM이고, 6개 이상인 유전자는 52 TPM이다. 오른쪽: 유전자 시작점의 6mA 피크는 발현 상위 1/5에서 약 9%, 하위 1/5에서 약 2%이다." loading="lazy">
   <figcaption><b>그림 5.</b> <b>A</b>, 고신뢰 6mA 자리 수로 나눈 유전자 그룹의 발현량. 점은 중앙값이고 막대는 가운데 절반의 유전자가 속한 범위입니다. <b>B</b>, 발현 상위, 중간, 하위 1/5 유전자의 시작점 주변 6mA(50 bp 구간). 두 그림 모두 개시 코돈은 제외했습니다.</figcaption>
 </figure>
 <ul>
@@ -357,6 +357,7 @@ footer { margin-top: 3.5rem; padding-top: 1.4rem; border-top: 1px solid var(--li
 <li><b>효소 검색:</b> HS19 annotation에서 단백질 도메인으로 유전자를 찾았습니다. 참조 단백질은 UniProt에서 가져와 MAFFT로 정렬하고, IQ-TREE 3으로 계통수를 만들었습니다(ultrafast bootstrap 1,000회). HS2와 ALE는 miniprot으로 검색했습니다. LOCUS_000316은 HS2 assembly의 빈 구간에 있지만 HS2 raw read에서 확인됩니다.</li>
 <li><b>Small RNA 유전자:</b> HS19 annotation에서 단백질 도메인으로 찾고, 단백질 서열에서 절단 부위의 잔기를 확인했습니다. HS2와 ALE는 miniprot으로 검색했으며, 두 유전자 모두 길이의 99% 이상이 frameshift나 종결 코돈 없이 정렬되었습니다.</li>
 <li><b>발현 비교:</b> RNA-seq read 쌍 1,880만 개에서 fastp로 adapter와 품질이 낮은 read를 제거했습니다. 남은 1,810만 쌍을 STAR로 HS19 assembly에 정렬했으며, 85.4%가 한 곳에만 정렬되었습니다. 전사 방향에 맞는 read를 유전자별로 세고 코딩 서열 길이로 TPM을 계산했습니다. 시작점 근처에 CpG와 ApT 자리가 각각 10개 이상인 유전자만 사용했습니다. 보정값은 순위 기반 편상관계수입니다.</li>
+<li><b>Coverage 확인:</b> read depth는 고르지 않지만(ApT 자리에서 보통 약 480&times;), 유전자 시작점 근처의 ApT 자리 중 read가 20개 미만인 곳은 0.2%뿐입니다. 유전자 시작 부위의 6mA 집중과 발현과의 상관은 depth가 낮은 곳과 높은 곳에서 모두 유지됩니다. ApT 비율은 핵 contig의 모든 ApT 자리를 기준으로 계산했으며, 전달받은 표에 없는 자리는 메틸화로 판정되지 않은 것으로 보았습니다.</li>
 <li><b>일관성 확인:</b> 원본 HiFi read 2,766개의 메틸화 tag를 BAM에서 직접 읽었습니다. 이 read들의 CpG 중 72.7%가 메틸화로 판정되어, 자리별 표에서 구한 read 가중 평균 72.5%와 일치했습니다. 이는 집계 과정을 확인한 것이며, 판정 프로그램 자체를 검증한 것은 아닙니다.</li>
 </ul>
 </section>
