@@ -143,7 +143,7 @@ footer { margin-top: 3.5rem; padding-top: 1.4rem; border-top: 1px solid var(--li
 <header class="masthead">
   <p class="eyebrow">Epigenetics &middot; HS19 &middot; PacBio HiFi &middot; 2026-12-24</p>
   <h1>HS19 epigenome: first direct methylation profile</h1>
-  <p class="dek">HS19 now has direct methylation calls. Its nuclear genome is heavily CpG-methylated except at gene starts, where a second mark, 6mA, appears instead. The comparison with HS2 and ALE cannot be made yet, because the files we hold for those strains no longer contain the methylation signal.</p>
+  <p class="dek">HS19 now has direct methylation calls. Its nuclear genome is heavily CpG-methylated except at gene starts, where a second mark, 6mA, appears instead. HS2 and ALE have since been measured too, so the comparison can now be made &mdash; but only for where methylation differs, not for how much, because HS19 was called with a different version of the instrument software.</p>
   <div class="meta-row">
     <span><strong>Sample:</strong> HS19, one library</span>
     <span><strong>Data:</strong> 31.9 Gb HiFi, 3.15 million reads, about 514&times; depth</span>
@@ -158,8 +158,8 @@ footer { margin-top: 3.5rem; padding-top: 1.4rem; border-top: 1px solid var(--li
 <thead><tr><th scope="col">Goal</th><th scope="col">Status</th><th scope="col">What we have</th><th scope="col">What is missing</th></tr></thead>
 <tbody>
 <tr><td>1. Epigenetic profile of HS19</td><td><span class="pill confirmed">First pass done</span></td><td>Genome-wide 5mC, 5hmC and 6mA profile (this page)</td><td>Biological replicates and a bench check</td></tr>
-<tr><td>2. Same analysis for HS2 and ALE</td><td><span class="pill open">Blocked</span></td><td>HiFi reads as FASTQ, assemblies and gene models</td><td>The original HiFi BAM files; FASTQ does not carry methylation</td></tr>
-<tr><td>3. HS19 vs. HS2 (vs. ALE)</td><td><span class="pill open">Blocked by goal 2</span></td><td>Shared coordinates: 99.3% of HS2 and 98.1% of ALE CpG sites align to a CpG in HS19</td><td>Methylation calls for HS2 and ALE, and replicates</td></tr>
+<tr><td>2. Same analysis for HS2 and ALE</td><td><span class="pill confirmed">Done</span></td><td>Full CpG methylomes for both strains: 3.77 million sites each at 269&times; (HS2) and 335&times; (ALE), from the original HiFi BAMs delivered on 24 December</td><td>Biological replicates &mdash; one colony per strain</td></tr>
+<tr><td>3. HS19 vs. HS2 (vs. ALE)</td><td><span class="pill confirmed">Done, with one limit</span></td><td>All three strains mapped to the HS2 assembly and compared (section 07). Where methylation differs is comparable; how much it differs is not</td><td>A shared calling version, which cannot now be obtained &mdash; see section 07</td></tr>
 </tbody></table></div>
 </section>
 
@@ -175,7 +175,7 @@ footer { margin-top: 3.5rem; padding-top: 1.4rem; border-top: 1px solid var(--li
 <tr><th scope="row">6mA</th><td>N<sup>6</sup>-methyladenine: an A with a methyl group on the nitrogen at position 6. It is common in bacteria and usually rare in plants and animals, but some green algae carry it near the starts of active genes.</td><td>Rare, and concentrated at gene starts</td></tr>
 <tr><th scope="row">ApT</th><td>An A followed directly by a T on the same strand. Like CpG, it reads the same on the opposite strand.</td><td>Where nearly all high-confidence 6mA sites lie</td></tr>
 <tr><th scope="row">Methylation level</th><td>The percentage of reads covering a site that carry the mark. For example, 73% means that about 73 of every 100 reads were methylated there.</td><td>Used for all percentages of 5mC and 5hmC</td></tr>
-<tr><th scope="row">BAM and FASTQ</th><td>Two file formats for sequencing reads. PacBio&rsquo;s original BAM can store methylation signals. FASTQ, as we have it, keeps only the bases and their quality scores.</td><td>Why HS2 and ALE cannot be analysed yet</td></tr>
+<tr><th scope="row">BAM and FASTQ</th><td>Two file formats for sequencing reads. PacBio&rsquo;s original BAM can store methylation signals. FASTQ, as we have it, keeps only the bases and their quality scores.</td><td>The HS2 and ALE BAMs arrived on 24 December, which is what made their methylomes measurable</td></tr>
 </tbody></table></div>
 </section>
 
@@ -188,7 +188,7 @@ footer { margin-top: 3.5rem; padding-top: 1.4rem; border-top: 1px solid var(--li
     <li><a href="#enzymes">Enzymes that could write these marks</a></li>
     <li><a href="#smallrna">Small-RNA genes: Argonaute and Dicer</a></li>
     <li><a href="#activity">Methylation and gene activity</a></li>
-    <li><a href="#compare">Why HS2 and ALE cannot be compared yet</a></li>
+    <li><a href="#compare">HS2 and ALE compared, and the one limit</a></li>
     <li><a href="#limits">Limits of this analysis</a></li>
     <li><a href="#jobs">Leftover jobs</a></li>
     <li><a href="#methods">Methods: from sample to methylation calls</a></li>
@@ -290,9 +290,12 @@ footer { margin-top: 3.5rem; padding-top: 1.4rem; border-top: 1px solid var(--li
 </section>
 
 <section id="compare">
-<div class="section-head"><span class="section-num">07</span><h2>Why HS2 and ALE cannot be compared yet</h2></div>
-<p>PacBio stores methylation in the original BAM files. Our HS2 and ALE reads were exported to FASTQ, which keeps only bases and quality scores, so the signal cannot be recovered from them. An October check of more than 70 alignments and a new search of the D: drive on 24 December found no original HiFi BAM for either strain.</p>
-<p>The rest of the comparison is ready. The HS19 assembly aligns to HS2 at 99.93% identity and to ALE at 99.80%, so nearly every CpG can be compared at the same position:</p>
+<div class="section-head"><span class="section-num">07</span><h2>HS2 and ALE compared, and the one limit</h2></div>
+<p>The original HiFi BAMs for HS2 and ALE arrived from the sequencing facility on 24 December, a few hours after this page first went up. Both strains have since been measured: 3.77 million CpG sites each, at a median depth of 269 reads (HS2) and 335 (ALE), from one SMRT Cell through one pipeline. An earlier version of this section said the comparison could not be made because only FASTQ survived. That is no longer true, and the section has been rewritten.</p>
+<p><strong>HS2 and ALE are almost identical, and that comparison is solid.</strong> Mean methylation per site is 78.6% in HS2 and 77.3% in ALE, with the same architecture in both: high in gene bodies, a deep valley at gene starts. The two libraries differ in nothing but their barcode &mdash; same cell, same chemistry, same calling software &mdash; so no cross-platform caveat applies. The small residual difference is a narrowing of the methylation distribution rather than a uniform shift, and it is not a depth effect; with one colony per strain it cannot be attributed to the evolution experiment.</p>
+<div class="callout bad"><div class="label">HS19&rsquo;s absolute level is not comparable, and cannot be made so</div><p>HS19 was sequenced six months later, at a different facility, on a different instrument and chemistry, and its methylation was called by <strong>jasmine 26.1.3</strong> against <strong>jasmine 2.3.0</strong> for HS2 and ALE. The effect is measurable: on organellar DNA, which carries no CpG methylation, the false-positive rate is 11.0% for HS2 and 10.9% for ALE but 17.7% for HS19, and at a stricter confidence cutoff 2.0%, 2.1% and 7.0%. The sign of the HS19 difference even reverses with that cutoff &mdash; HS19 reads 2.7 points below HS2 at one threshold and 6.2 points above it at another. A real biological difference does not behave that way.</p><p>This cannot be fixed by recalling the data. HS2 and ALE were delivered without the raw kinetics the caller needs, so their calls are final. <strong>HS19 is therefore usable for where methylation differs, never for how much.</strong></p></div>
+<p><strong>What survives is the comparison of pattern, and it is informative.</strong> Referenced to each strain&rsquo;s own genome-wide average, the feature architecture of all three strains agrees almost exactly (correlation 0.995 or better), so the gene-body methylation pattern described above is a property of the lineage, not of HS19 alone. Comparing 500-base windows after correcting for the calling offset, about a third of the places where ALE differs from HS2 are places HS19 differs in the same direction &mdash; which means those differences were already present before either experiment, and are not products of adaptation.</p>
+<p>The three assemblies also share coordinates well. The HS19 assembly aligns to HS2 at 99.93% identity and to ALE at 99.80%, so nearly every CpG can be compared at the same position:</p>
 <div class="table-wrap"><table>
 <thead><tr><th scope="col">Reference</th><th scope="col">Assembly</th><th scope="col">CpG sites</th><th scope="col">Aligned to a CpG in HS19</th></tr></thead>
 <tbody>
@@ -318,9 +321,9 @@ footer { margin-top: 3.5rem; padding-top: 1.4rem; border-top: 1px solid var(--li
 <div class="table-wrap"><table>
 <thead><tr><th scope="col">Priority</th><th scope="col">Job</th><th scope="col">Why it matters</th><th scope="col">Status</th></tr></thead>
 <tbody>
-<tr><td>1</td><td>Ask the sequencing facility for the original HS2 and ALE HiFi BAMs (barcodes bc2149 and bc2148, run 260610_26_B328-Cell2), with kinetics if kept</td><td>Goals 2 and 3 depend on this</td><td><span class="pill open">Blocking</span></td></tr>
-<tr><td>2</td><td>If those BAMs are gone, re-sequence HS2 and ALE with BAM delivery, ideally with HS19 in the same batch</td><td>The only other route to a direct comparison</td><td><span class="pill pending">Fallback</span></td></tr>
-<tr><td>3</td><td>Install pb-CpG-tools (and modkit for 6mA), then align all strains to the HS2 reference and call them with identical versions and settings</td><td>Avoids mistaking software differences for biology</td><td><span class="pill pending">Waiting on 1</span></td></tr>
+<tr><td>1</td><td>Ask the sequencing facility for the original HS2 and ALE HiFi BAMs (barcodes bc2149 and bc2148, run 260610_26_B328-Cell2)</td><td>Goals 2 and 3 depended on this</td><td><span class="pill confirmed">Done &mdash; received 24 December</span></td></tr>
+<tr><td>2</td><td>Analyse HS2 RNA-seq alongside the methylation map, to rank which of the 7,408 hypomethylated stretches are actually active promoters</td><td>The best value per unit of effort for building a list of promoters and insertion sites for strain engineering</td><td><span class="pill open">Highest priority</span></td></tr>
+<tr><td>3</td><td>Re-call all three strains with one software version &mdash; <strong>established as impossible.</strong> HS2 and ALE were delivered without kinetics, so they cannot be re-called. Each strain is instead referenced to its own average, or quantile-normalised, before comparison</td><td>Avoids mistaking software differences for biology</td><td><span class="pill confirmed">Replaced by statistical correction</span></td></tr>
 <tr><td>4</td><td>Plan at least three independent cultures per strain, grown and harvested the same way</td><td>Needed before calling any differentially methylated region</td><td><span class="pill pending">To plan</span></td></tr>
 <tr><td>5</td><td>Confirm the four HS19 variants at the bench with the Sanger and junction PCR primers on the <a href="hmf_hs19_validation.html">validation page</a></td><td>HS19 HiFi reads now support all four: g8574 (R562Q), g3355 (P1044L) and the heterozygous deletions of 27.5 kb and 37 kb</td><td><span class="pill pending">HiFi check done</span></td></tr>
 <tr><td>6</td><td>Repeat the comparison of methylation and expression with replicate DNA and RNA from the same cultures</td><td>The first pass (<a href="#activity">section 06</a>) used one library of each</td><td><span class="pill pending">First pass done</span></td></tr>
